@@ -4,3 +4,18 @@ __pycache__/
 .idea/
 .env
 data/*.parquet
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# System files
+.DS_Store
+
+# Large datasets
+*.parquet
+
+# Temporary Word files
+~$*.docx
