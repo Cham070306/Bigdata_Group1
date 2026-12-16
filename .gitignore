@@ -1,21 +1,19 @@
-.venv/
-__pycache__/
-.DS_Store
-.idea/
-.env
-data/*.parquet
-
-# Python environment
+# Python environment and caches
 .venv/
 __pycache__/
 *.pyc
 .env
 
-# System files
+# Local system and IDE files
 .DS_Store
+.idea/
 
-# Large datasets
+# Datasets and Spark output
 *.parquet
+*.crc
+_SUCCESS
+/exercise_02/data/telemetry/
 
 # Temporary Word files
 ~$*.docx
+~$*.doc

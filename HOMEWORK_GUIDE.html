@@ -1,0 +1,560 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Big Data Homework – Group 1</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17243a;font:16px/1.65 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:32px 24px 70px;background:white}h1{font-size:32px;line-height:1.2;color:#173c65}h2{margin-top:42px;border-bottom:2px solid #dce6f1;padding-bottom:10px;color:#173c65}h3{margin-top:28px;color:#234b70}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px}th,td{border-bottom:1px solid #dce3ec;text-align:left;padding:10px}th{background:#edf3fa}tr:nth-child(even){background:#fafbfd}pre,blockquote,.panel,.diagram{background:#f5f8fc;border:1px solid #dce6f1;border-radius:12px;padding:18px;margin:18px 0}pre{overflow:auto}code{font-family:monospace}a{color:#1765ad}li{margin:7px 0}input[type=checkbox]{accent-color:#258568;width:17px;height:17px;vertical-align:middle}progress{width:100%;height:12px;accent-color:#258568}.diagram{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.vertical{flex-direction:column}.node{background:#e8f1ff;border:1px solid #9dbce4;padding:12px 18px;border-radius:8px;text-align:center}.green{background:#e2f5ec;border-color:#9bcdb9}.purple{background:#eee8fa;border-color:#c0afe4}.decision{background:#fff5dd;border-color:#dfc17a}.branches,.metrics{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.metrics>div{flex:1 1 40%;background:white;padding:12px;border-radius:8px}.metrics strong{display:block;font-size:24px}.metrics small{color:#53647a}select{padding:8px;border-radius:6px}hr{border:0;border-top:1px solid #dce6f1;margin:36px 0}@media(max-width:600px){main{padding:16px}h1{font-size:26px}table{font-size:12px}th,td{padding:6px}}</style></head><body><main><h1>Hướng dẫn thực hiện 3 Exercise – Big Data Homework</h1>
+<p><strong>Group 1 · Leader &amp; QA</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Bài tập</th>
+  <th>Kiến thức trọng tâm</th>
+  <th>Hình thức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>EX1</td>
+  <td>Workload Assessment</td>
+  <td>Khảo sát và phân tích</td>
+</tr>
+<tr>
+  <td>EX2</td>
+  <td>PySpark Vehicle Telemetry</td>
+  <td>Lập trình và kiểm thử</td>
+</tr>
+<tr>
+  <td>EX3</td>
+  <td>Big Data Architecture</td>
+  <td>Thiết kế và giải thích</td>
+</tr>
+</tbody>
+</table>
+<h2>I. Exercise 1 – Workload Assessment</h2>
+<p><strong>Phụ trách:</strong> Thành viên 2 · <strong>Tham khảo:</strong> Slide 4–13, 30–32, 63.</p>
+<h3>Bước 1. Xác định bài toán</h3>
+<p>Khảo sát NYC Yellow Taxi tháng 01/2025 nhằm thống kê chuyến đi, nhu cầu theo thời gian và khu vực, doanh thu, dữ liệu bất thường và truy vấn lịch sử. Mục tiêu là đánh giá nhu cầu xử lý phân tán.</p>
+<h3>Bước 2. Khảo sát dữ liệu</h3>
+<p>Nguồn: <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC TLC</a>. <a href="https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet">Tải Parquet</a>.</p>
+<pre><code class="language-bash">python exercise_01/explore_data.py
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>Thông tin</th>
+  <th>Cách xác định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Số bản ghi</td>
+  <td><code>df.count()</code></td>
+</tr>
+<tr>
+  <td>Số cột</td>
+  <td><code>len(df.columns)</code></td>
+</tr>
+<tr>
+  <td>Kiểu dữ liệu</td>
+  <td><code>df.printSchema()</code></td>
+</tr>
+<tr>
+  <td>Dữ liệu mẫu</td>
+  <td><code>df.show()</code></td>
+</tr>
+<tr>
+  <td>Dung lượng</td>
+  <td><code>ls -lh</code></td>
+</tr>
+<tr>
+  <td>Khoảng thời gian</td>
+  <td>Min/max timestamp</td>
+</tr>
+<tr>
+  <td>Dữ liệu thiếu</td>
+  <td>Kiểm tra null</td>
+</tr>
+</tbody>
+</table>
+<h3>Bước 3. Phân tích 5V</h3>
+<table>
+<thead>
+<tr>
+  <th>5V</th>
+  <th>Nội dung cần thực hiện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>💾 Volume</td>
+  <td>Số bản ghi, dung lượng tháng, tăng trưởng, lưu trữ dài hạn</td>
+</tr>
+<tr>
+  <td>⚡ Velocity</td>
+  <td>Tốc độ phát sinh trung bình, cao điểm, nhu cầu xử lý nhanh</td>
+</tr>
+<tr>
+  <td>🧩 Variety</td>
+  <td>Định dạng, schema, kiểu dữ liệu, thay đổi schema</td>
+</tr>
+<tr>
+  <td>🛡️ Veracity</td>
+  <td>Null, trùng lặp, thời gian, quãng đường và chi phí bất thường</td>
+</tr>
+<tr>
+  <td>📈 Value</td>
+  <td>Quyết định phân bổ taxi, nhu cầu, tối ưu vận tải</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Dung lượng năm ≈ dung lượng tháng × 12.</li>
+<li>Tốc độ trung bình = số sự kiện / số giây khảo sát.</li>
+</ul>
+<p>Phân biệt tốc độ phát sinh chuyến đi với tốc độ ingestion. Ước tính lưu trữ cần xét bản sao, metadata và dữ liệu đã xử lý.</p>
+<h3>Bước 4. Đặc điểm workload bổ sung</h3>
+<table>
+<thead>
+<tr>
+  <th>Đặc điểm</th>
+  <th>Câu hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Access Patterns</td>
+  <td>Truy vấn theo ngày, khu vực hay toàn bộ lịch sử?</td>
+</tr>
+<tr>
+  <td>Mutability</td>
+  <td>Append-only hay thường xuyên cập nhật?</td>
+</tr>
+<tr>
+  <td>SLA</td>
+  <td>Truy vấn và báo cáo cần phản hồi trong bao lâu?</td>
+</tr>
+</tbody>
+</table>
+<p>SLA là giả định của hệ thống, không phải số liệu có sẵn trong dataset.</p>
+<h3>Bước 5. Đánh giá nhu cầu phân tán</h3>
+<div class="diagram vertical"><span class="node">Đánh giá workload</span><span>↓</span><span class="node decision">Một máy đáp ứng SLA, dung lượng, chi phí và độ sẵn sàng?</span><span>↙　　↘</span><div class="branches"><span class="node green">Có · Single-node</span><span class="node">Không · Distributed System</span></div></div><p>Không kết luận rằng hàng triệu bản ghi bắt buộc phải xử lý phân tán. PySpark local không phải triển khai cluster.</p>
+<h3>Sản phẩm bàn giao</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Code khảo sát và minh chứng số liệu thực tế.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Phân tích đủ 5V, Access Patterns, Mutability, SLA.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Kết luận Distribution có cơ sở.</li>
+</ul>
+<hr />
+<h2>II. Exercise 2 – PySpark Vehicle Telemetry</h2>
+<p><strong>Phụ trách:</strong> Thành viên 3 và 4 · <strong>Tham khảo:</strong> Slide 41–47, 52–53.</p>
+<h3>Bước 1. Dữ liệu đầu vào</h3>
+<p>File <code>exercise_02/data/telemetry.csv</code>. Tất cả bản ghi thuộc ngày 08/09/2026, UTC.</p>
+<table>
+<thead>
+<tr>
+  <th>Vehicle ID</th>
+  <th>Event time</th>
+  <th style="text-align:right">Speed (km/h)</th>
+  <th style="text-align:right">Battery (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>V1</td>
+  <td>12:00:00</td>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right">70</td>
+</tr>
+<tr>
+  <td>V1</td>
+  <td>12:00:10</td>
+  <td style="text-align:right">50</td>
+  <td style="text-align:right">60</td>
+</tr>
+<tr>
+  <td>V2</td>
+  <td>12:00:00</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">20</td>
+</tr>
+<tr>
+  <td>V2</td>
+  <td>12:00:10</td>
+  <td style="text-align:right">40</td>
+  <td style="text-align:right">10</td>
+</tr>
+<tr>
+  <td>V1</td>
+  <td>12:00:20</td>
+  <td style="text-align:right"><strong>-10</strong></td>
+  <td style="text-align:right">65</td>
+</tr>
+<tr>
+  <td>V2</td>
+  <td>12:00:20</td>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right"><strong>110</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Bước 2. Listing 1.1</h3>
+<div class="diagram vertical"><span class="node">Parquet Dataset</span>↓<span class="node">Data Validation</span>↓<span class="node green">Clean Data</span>↓<div class="branches"><span class="node">Base Summary</span><span class="node">Daily Count</span><span class="node">Low Battery</span></div></div><p>Validation: vehicle_id không null; speed_kmh từ 0–250; battery_soc từ 0–100. Base Summary thống kê tốc độ trung bình, tối đa, pin thấp nhất và số bản ghi theo phương tiện.</p>
+<h3>Bước 3. Thành viên 3 – Daily Count</h3>
+<p>File: <code>telemetry_base.py</code>, <code>daily_count.py</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Thứ tự</th>
+  <th>Công việc</th>
+  <th>Hàm PySpark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>Khởi tạo Spark</td>
+  <td>SparkSession</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Đọc Parquet</td>
+  <td>read.parquet()</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Kiểm tra dữ liệu</td>
+  <td>filter()</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Thống kê gốc</td>
+  <td>groupBy(), agg()</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Trích xuất ngày</td>
+  <td>to_date()</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Nhóm theo ngày</td>
+  <td>groupBy()</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>Đếm bản ghi</td>
+  <td>count()</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>Hiển thị</td>
+  <td>show()</td>
+</tr>
+</tbody>
+</table>
+<p>Thống nhất đếm dữ liệu hợp lệ sau validation, sử dụng UTC.</p>
+<h3>Bước 4. Thành viên 4 – Low Battery Detection</h3>
+<p>File: <code>low_battery.py</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Thứ tự</th>
+  <th>Công việc</th>
+  <th>Hàm PySpark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>Dùng dữ liệu hợp lệ</td>
+  <td>filter()</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Lọc pin dưới 15%</td>
+  <td>col()</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Lấy mã phương tiện</td>
+  <td>select()</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Loại mã trùng</td>
+  <td>distinct()</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Hiển thị</td>
+  <td>show()</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Kiểm thử</td>
+  <td>Đối chiếu đầu vào</td>
+</tr>
+</tbody>
+</table>
+<p>Pin bằng 15% không được chọn.</p>
+<h3>Bước 5. QA Checklist</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Dữ liệu đầu vào: 6 bản ghi.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Dữ liệu không hợp lệ: 2 bản ghi.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Dữ liệu hợp lệ: 4 bản ghi.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Base Summary khớp kết quả slide 46.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Daily Count đếm đúng theo ngày.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Low Battery xác định đúng phương tiện.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Kiểm thử biên pin bằng 15%.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Chạy lại được sau khi clone repository.</li>
+</ul>
+<p>Bổ sung dữ liệu kiểm thử nhiều ngày riêng biệt, không thay đổi CSV gốc. Bàn giao ba file Python, kết quả chạy, giải thích code và kiểm thử. Execution Plan ở slide 52 là hoạt động bổ sung, chưa cần thực hiện nếu giảng viên không yêu cầu.</p>
+<hr />
+<h2>III. Exercise 3 – Big Data Architecture</h2>
+<p><strong>Phụ trách:</strong> Thành viên 5 · <strong>Tham khảo:</strong> Slide 16–29, 48–51.</p>
+<h3>Bước 1. Yêu cầu hệ thống</h3>
+<table>
+<thead>
+<tr>
+  <th>Throughput</th>
+  <th>Alert Latency</th>
+  <th>Retention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>50.000 events/s</strong></td>
+  <td><strong>Dưới 5 giây</strong></td>
+  <td><strong>2 năm</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Bước 2. Ước tính workload</h3>
+<p>Giả định tốc độ duy trì liên tục: 50.000 × 86.400 = 4,32 tỷ events/ngày. Hai năm ≈ 730 ngày. Dung lượng = số sự kiện × kích thước event.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:right">Event</th>
+  <th style="text-align:right">MB/s</th>
+  <th style="text-align:right">GB/ngày</th>
+  <th style="text-align:right">PB/2 năm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">100 B</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">432</td>
+  <td style="text-align:right">0,315</td>
+</tr>
+<tr>
+  <td style="text-align:right">200 B</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">864</td>
+  <td style="text-align:right">0,631</td>
+</tr>
+<tr>
+  <td style="text-align:right">500 B</td>
+  <td style="text-align:right">25</td>
+  <td style="text-align:right">2.160</td>
+  <td style="text-align:right">1,577</td>
+</tr>
+<tr>
+  <td style="text-align:right">1.000 B</td>
+  <td style="text-align:right">50</td>
+  <td style="text-align:right">4.320</td>
+  <td style="text-align:right">3,154</td>
+</tr>
+</tbody>
+</table>
+<p>Dung lượng thô theo đơn vị thập phân, chưa tính nén, bản sao và metadata.</p>
+<div class="panel"><h3>Công cụ ước tính dung lượng IoT</h3><label>Kích thước event <select id="bytes"><option>100</option><option selected>200</option><option>500</option><option>1000</option></select> bytes</label><div class="metrics"><div><small>Dữ liệu/giây</small><strong id="mb"></strong></div><div><small>Events/ngày</small><strong>4,32 tỷ</strong></div><div><small>Dữ liệu/ngày</small><strong id="gb"></strong></div><div><small>Dữ liệu/2 năm</small><strong id="pb"></strong></div></div></div><h3>Bước 3. Sáu tầng kiến trúc</h3>
+<div class="diagram vertical"><span class="node">01. Sources</span>↓<span class="node">02. Ingestion</span>↓<span class="node">03. Storage</span>↓<span class="node">04. Processing</span>↓<span class="node">05. Serving</span>↓<span class="node">06. Consumption</span><span class="node green">Governance &amp; Security · xuyên suốt</span></div><p>Đây là khung nghiên cứu, không bắt buộc luồng thực tế tuần tự.</p>
+<table>
+<thead>
+<tr>
+  <th>Tầng</th>
+  <th>Vai trò</th>
+  <th>Công nghệ tham khảo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Sources</td>
+  <td>Phát sinh sự kiện</td>
+  <td>IoT Sensors, MQTT</td>
+</tr>
+<tr>
+  <td>Ingestion</td>
+  <td>Tiếp nhận</td>
+  <td>Kafka</td>
+</tr>
+<tr>
+  <td>Storage</td>
+  <td>Lưu trữ</td>
+  <td>Object Storage, HDFS, Parquet</td>
+</tr>
+<tr>
+  <td>Processing</td>
+  <td>Xử lý</td>
+  <td>Spark Structured Streaming, Flink</td>
+</tr>
+<tr>
+  <td>Serving</td>
+  <td>Cung cấp dữ liệu</td>
+  <td>Database, Data Warehouse</td>
+</tr>
+<tr>
+  <td>Consumption</td>
+  <td>Sử dụng dữ liệu</td>
+  <td>Dashboard, Alert Service</td>
+</tr>
+</tbody>
+</table>
+<p>Governance &amp; Security xuyên suốt: bảo mật, chất lượng, lineage, monitoring.</p>
+<h3>Bước 4. Batch và Streaming</h3>
+<div class="diagram vertical"><div class="branches"><span class="node">IoT Events → Stream Processing → Alert Service</span></div><div class="branches"><span class="node purple">Historical Data → Batch Processing → Reports</span></div></div><p>Streaming phục vụ cảnh báo nhanh; batch phục vụ báo cáo lịch sử. Giải thích cách kết nối hai nhánh.</p>
+<h3>Bước 5. Xử lý sự cố</h3>
+<table>
+<thead>
+<tr>
+  <th>Sự cố</th>
+  <th>Giải pháp nghiên cứu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Thiết bị mất kết nối</td>
+  <td>Buffer, retry</td>
+</tr>
+<tr>
+  <td>Ingestion quá tải</td>
+  <td>Partitioning, buffering</td>
+</tr>
+<tr>
+  <td>Máy chủ lỗi</td>
+  <td>Replication, failover</td>
+</tr>
+<tr>
+  <td>Dữ liệu trùng</td>
+  <td>Deduplication</td>
+</tr>
+<tr>
+  <td>Processing gián đoạn</td>
+  <td>Checkpoint, replay</td>
+</tr>
+<tr>
+  <td>Cảnh báo chậm</td>
+  <td>Monitoring, scaling</td>
+</tr>
+<tr>
+  <td>Mất dữ liệu lưu trữ</td>
+  <td>Backup, replication</td>
+</tr>
+</tbody>
+</table>
+<p>Giải thích tác động và khả năng phục hồi, không chỉ liệt kê công nghệ.</p>
+<h3>Bước 6. Vẽ sơ đồ</h3>
+<p>Dùng <a href="https://app.diagrams.net/">Draw.io</a>, lưu <code>exercise_03/diagrams/architecture.drawio</code>. Thể hiện nguồn, các tầng, luồng dữ liệu, nhánh cảnh báo, lưu trữ lịch sử và độ tin cậy.</p>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Sơ đồ kiến trúc.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Workload estimation và giả định.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Giải thích từng tầng và lựa chọn công nghệ.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Failure handling và khả năng đáp ứng SLA.</li>
+</ul>
+<p>Không cần dataset hoặc triển khai Kafka, Hadoop, Flink, Spark Cluster thực tế.</p>
+<hr />
+<h2>IV. Leader &amp; QA – Acceptance Checklist</h2><div class="panel"><strong id="progressText">0/20</strong><progress id="progress" max="20" value="0"></progress></div><div id="acceptance">
+<h3>Exercise 1</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Nguồn dataset rõ ràng.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Số liệu khảo sát thực tế.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Đủ 5V.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Access Patterns, Mutability và SLA.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Kết luận Distribution có cơ sở.</li>
+</ul>
+<h3>Exercise 2</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Đúng Listing 1.1.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Hai chức năng mở rộng hoạt động đúng.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Kiểm thử dữ liệu bất thường.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Kết quả chạy chương trình.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Code chạy lại được.</li>
+</ul>
+<h3>Exercise 3</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Giải thích khả năng đáp ứng 50.000 events/s.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Giải thích cảnh báo dưới 5 giây.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Giải thích lưu trữ 2 năm.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Sơ đồ và giải thích từng tầng.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Phương án xử lý sự cố.</li>
+</ul>
+<h3>Báo cáo &amp; GitHub</h3>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Thành viên hoàn thành Pull Request.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Review và merge main.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Tổng hợp báo cáo.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Kiểm tra tài liệu tham khảo.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox"/>Nghiệm thu trước khi nộp.</li>
+</ul>
+</div><h2>V. Tổng kết phạm vi</h2>
+<table>
+<thead>
+<tr>
+  <th>Nội dung</th>
+  <th>EX1</th>
+  <th>EX2</th>
+  <th>EX3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Dataset thực tế</td>
+  <td>✓</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Dataset mẫu</td>
+  <td>—</td>
+  <td>✓</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>PySpark</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Tính workload</td>
+  <td>✓</td>
+  <td>—</td>
+  <td>✓</td>
+</tr>
+<tr>
+  <td>Phân tích 5V</td>
+  <td>✓</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Vẽ kiến trúc</td>
+  <td>—</td>
+  <td>—</td>
+  <td>✓</td>
+</tr>
+<tr>
+  <td>Kiểm thử</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Báo cáo</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>✓</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Hướng dẫn dựa trên nội dung đã thống nhất. NYC Taxi, code khảo sát, công nghệ tham khảo và tiêu chí bàn giao là phương án của nhóm. Cần đối chiếu giáo trình gốc trang 50 nếu có. Các timestamp là dữ liệu mẫu nhóm đã chuẩn bị.</p>
+</blockquote>
+</main><script>const fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:3});function calc(){let b=Number(document.querySelector('#bytes').value);document.querySelector('#mb').textContent=fmt(b*50000/1e6)+' MB';document.querySelector('#gb').textContent=fmt(b*50000*86400/1e9)+' GB';document.querySelector('#pb').textContent=fmt(b*50000*86400*730/1e15)+' PB'}document.querySelector('#bytes').addEventListener('change',calc);calc();let all=[...document.querySelectorAll('input[type=checkbox]')];all.forEach((el,i)=>{el.disabled=false;try{el.checked=localStorage.getItem('bigdata-guide-'+i)==='1'}catch(e){}el.addEventListener('change',()=>{try{localStorage.setItem('bigdata-guide-'+i,el.checked?'1':'0')}catch(e){}update()})});function update(){let a=[...document.querySelectorAll('#acceptance input[type=checkbox]')],n=a.filter(x=>x.checked).length;document.querySelector('#progress').value=n;document.querySelector('#progressText').textContent=n+'/'+a.length+' · '+Math.round(n/a.length*100)+'%'}update();</script></body></html>
