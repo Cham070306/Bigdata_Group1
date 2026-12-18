@@ -4,7 +4,9 @@ import unittest
 
 from pyspark.sql import SparkSession
 
+from exercise_02.daily_count import daily_count
 from exercise_02.low_battery import low_battery_vehicles, valid_telemetry
+from exercise_02.telemetry_base import base_summary
 
 
 class LowBatteryTests(unittest.TestCase):
@@ -29,6 +31,15 @@ class LowBatteryTests(unittest.TestCase):
         )
         self.assertEqual(telemetry.count(), 6)
         self.assertEqual(valid_telemetry(telemetry).count(), 4)
+        summary = {
+            row.vehicle_id: (row.avg_speed_kmh, row.max_speed_kmh, row.min_battery_soc, row.record_count)
+            for row in base_summary(valid_telemetry(telemetry)).collect()
+        }
+        self.assertEqual(summary, {"V1": (40.0, 50.0, 60.0, 2), "V2": (30.0, 40.0, 10.0, 2)})
+        self.assertEqual(
+            [(str(row.event_date), row["count"]) for row in daily_count(valid_telemetry(telemetry)).collect()],
+            [("2026-09-08", 4)],
+        )
         self.assertEqual(
             [row.vehicle_id for row in low_battery_vehicles(telemetry).collect()],
             ["V2"],
@@ -50,6 +61,21 @@ class LowBatteryTests(unittest.TestCase):
             [row.vehicle_id for row in low_battery_vehicles(telemetry).collect()],
             ["BELOW"],
         )
+
+    def test_daily_count_uses_valid_rows_and_utc_dates(self) -> None:
+        telemetry = self.spark.sql(
+            """SELECT * FROM VALUES
+            ('V1', TIMESTAMP '2026-09-08 23:59:59', 20.0, 14.0),
+            ('V1', TIMESTAMP '2026-09-09 00:00:00', 30.0, 15.0),
+            ('V2', TIMESTAMP '2026-09-09 12:00:00', -1.0, 10.0),
+            ('V3', CAST(NULL AS TIMESTAMP), 10.0, 10.0)
+            AS telemetry(vehicle_id, event_time, speed_kmh, battery_soc)"""
+        )
+        actual = [
+            (str(row.event_date), row["count"])
+            for row in daily_count(valid_telemetry(telemetry)).collect()
+        ]
+        self.assertEqual(actual, [("2026-09-08", 1), ("2026-09-09", 1)])
 
 
 if __name__ == "__main__":

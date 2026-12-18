@@ -13,19 +13,15 @@ def create_spark(app_name: str = "VehicleTelemetry") -> SparkSession:
     return (
         SparkSession.builder
         .appName(app_name)
-        .master("local[*]")
+        .master("local[2]")
         .config("spark.sql.session.timeZone", "UTC")
         .getOrCreate()
     )
 
 
 def load_telemetry(spark: SparkSession, input_path: str) -> DataFrame:
-    """Read CSV telemetry and normalize types before validation."""
-    raw = (
-        spark.read.option("header", True)
-        .option("inferSchema", True)
-        .csv(input_path)
-    )
+    """Read the prepared Parquet telemetry with the expected columns."""
+    raw = spark.read.parquet(input_path)
     missing = set(REQUIRED_COLUMNS).difference(raw.columns)
     if missing:
         raise ValueError(f"Missing required columns: {sorted(missing)}")
@@ -42,7 +38,6 @@ def valid_telemetry(df: DataFrame) -> DataFrame:
     """Keep records satisfying the agreed vehicle telemetry constraints."""
     return df.filter(
         F.col("vehicle_id").isNotNull()
-        & F.col("event_time").isNotNull()
         & F.col("speed_kmh").between(0, 250)
         & F.col("battery_soc").between(0, 100)
     )
@@ -59,4 +54,23 @@ def base_summary(df: DataFrame) -> DataFrame:
 
 
 def default_input_path() -> str:
-    return str(Path(__file__).resolve().parent / "data" / "telemetry.csv")
+    return str(Path(__file__).resolve().parent / "data" / "telemetry")
+
+
+def main() -> None:
+    spark = create_spark("VehicleTelemetryBase")
+    try:
+        telemetry = load_telemetry(spark, default_input_path())
+        clean = valid_telemetry(telemetry)
+        input_count = telemetry.count()
+        valid_count = clean.count()
+        print(f"Input records: {input_count}")
+        print(f"Invalid records: {input_count - valid_count}")
+        print(f"Valid records: {valid_count}")
+        base_summary(clean).show(truncate=False)
+    finally:
+        spark.stop()
+
+
+if __name__ == "__main__":
+    main()

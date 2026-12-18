@@ -7,9 +7,10 @@ Quan sát đúng 15% không được chọn. Dữ liệu được hiểu theo UT
 
 ## Phương pháp
 
-`exercise_02/low_battery.py` đọc Parquet tại `exercise_02/data/telemetry/`,
-áp dụng quy tắc của Listing 1.1 (`vehicle_id` không null, tốc độ 0–250,
-pin 0–100), lọc pin dưới 15%, lấy mã xe duy nhất rồi hiển thị.
+`exercise_02/low_battery.py` đọc Parquet tại `exercise_02/data/telemetry/`
+qua `telemetry_base.load_telemetry`, dùng chung `valid_telemetry` với Daily
+Count để áp dụng quy tắc của Listing 1.1 (`vehicle_id` không null, tốc độ
+0–250, pin 0–100), lọc pin dưới 15%, lấy mã xe duy nhất rồi hiển thị.
 CSV gốc được giữ nguyên, gồm cả các dòng sai để kiểm thử bước validation.
 
 ## Kết quả và kiểm thử
@@ -20,12 +21,16 @@ với PySpark 4.0.1, Python 3.12 và JDK 17.
 | Trường hợp | Kỳ vọng | Thực tế |
 | --- | --- | --- |
 | CSV mẫu 6 dòng, gồm tốc độ -10 và pin 110 | 4 dòng hợp lệ; xe pin thấp là V2 | Đạt |
+| Base Summary trên CSV mẫu | V1: (40, 50, 60, 2); V2: (30, 40, 10, 2) | Đạt |
 | Pin 14.9, 15.0 và 15.1 | Chỉ chọn xe có 14.9 | Đạt |
 | Hai quan sát pin thấp của cùng xe | Mã xe xuất hiện một lần | Đạt |
 | Tốc độ âm, pin âm, mã xe null | Không chọn các bản ghi sai | Đạt |
+| Daily Count trên CSV mẫu | 08/09/2026 UTC: 4 bản ghi hợp lệ | Đạt |
+| Daily Count qua mốc nửa đêm UTC | 08/09: 1; 09/09: 1; bỏ dòng tốc độ sai và dòng không có thời gian | Đạt |
 
-Hai kiểm thử tự động đã chạy thành công trên Windows. Chưa kiểm thử
-`daily_count.py` vì file đó hiện đang chờ thành viên 3 triển khai.
+Ba kiểm thử tự động đã chạy thành công trên Windows sau khi tích hợp code
+Daily Count của thành viên 3. Daily Count bỏ quan sát không có `event_time`
+vì không thể gán ngày, còn ba điều kiện validation gốc vẫn dùng chung.
 
 Lệnh chạy trực tiếp `python exercise_02/low_battery.py` trên máy Windows hiện
 chưa hoàn tất: Spark/Hadoop không ghi hoặc đọc được Parquet cục bộ vì thiếu
