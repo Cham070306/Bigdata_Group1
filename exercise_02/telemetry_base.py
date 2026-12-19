@@ -49,8 +49,8 @@ def base_summary(df: DataFrame) -> DataFrame:
         F.avg("speed_kmh").alias("avg_speed_kmh"),
         F.max("speed_kmh").alias("max_speed_kmh"),
         F.min("battery_soc").alias("min_battery_soc"),
-        F.count("*").alias("record_count"),
-    ).orderBy("vehicle_id")
+        F.count("*").alias("event_count"),
+    ).orderBy(F.desc("event_count"), "vehicle_id")
 
 
 def default_input_path() -> str:

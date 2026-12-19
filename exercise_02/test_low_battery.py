@@ -30,14 +30,22 @@ class LowBatteryTests(unittest.TestCase):
             .csv("exercise_02/data/telemetry.csv")
         )
         self.assertEqual(telemetry.count(), 6)
-        self.assertEqual(valid_telemetry(telemetry).count(), 4)
+        clean = valid_telemetry(telemetry)
+        self.assertEqual(clean.count(), 4)
+        summary_rows = base_summary(clean).collect()
         summary = {
-            row.vehicle_id: (row.avg_speed_kmh, row.max_speed_kmh, row.min_battery_soc, row.record_count)
-            for row in base_summary(valid_telemetry(telemetry)).collect()
+            row.vehicle_id: (row.avg_speed_kmh, row.max_speed_kmh, row.min_battery_soc, row.event_count)
+            for row in summary_rows
         }
         self.assertEqual(summary, {"V1": (40.0, 50.0, 60.0, 2), "V2": (30.0, 40.0, 10.0, 2)})
+        self.assertEqual([row.vehicle_id for row in summary_rows], ["V1", "V2"])
+        extra_v2 = clean.filter(clean.vehicle_id == "V2").limit(1)
         self.assertEqual(
-            [(str(row.event_date), row["count"]) for row in daily_count(valid_telemetry(telemetry)).collect()],
+            [(row.vehicle_id, row.event_count) for row in base_summary(clean.union(extra_v2)).collect()],
+            [("V2", 3), ("V1", 2)],
+        )
+        self.assertEqual(
+            [(str(row.event_date), row["count"]) for row in daily_count(clean).collect()],
             [("2026-09-08", 4)],
         )
         self.assertEqual(

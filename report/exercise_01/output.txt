@@ -1,0 +1,283 @@
+{
+  "bytes": 59158238,
+  "MB": 59.158238,
+  "MiB": 56.41769218444824,
+  "columns": 20,
+  "schema": {
+    "VendorID": "int",
+    "tpep_pickup_datetime": "timestamp_ntz",
+    "tpep_dropoff_datetime": "timestamp_ntz",
+    "passenger_count": "bigint",
+    "trip_distance": "double",
+    "RatecodeID": "bigint",
+    "store_and_fwd_flag": "string",
+    "PULocationID": "int",
+    "DOLocationID": "int",
+    "payment_type": "bigint",
+    "fare_amount": "double",
+    "extra": "double",
+    "mta_tax": "double",
+    "tip_amount": "double",
+    "tolls_amount": "double",
+    "improvement_surcharge": "double",
+    "total_amount": "double",
+    "congestion_surcharge": "double",
+    "Airport_fee": "double",
+    "cbd_congestion_fee": "double"
+  },
+  "sample": [
+    "{\"VendorID\":1,\"tpep_pickup_datetime\":\"2025-01-01T00:18:38.000\",\"tpep_dropoff_datetime\":\"2025-01-01T00:26:59.000\",\"passenger_count\":1,\"trip_distance\":1.6,\"RatecodeID\":1,\"store_and_fwd_flag\":\"N\",\"PULocationID\":229,\"DOLocationID\":237,\"payment_type\":1,\"fare_amount\":10.0,\"extra\":3.5,\"mta_tax\":0.5,\"tip_amount\":3.0,\"tolls_amount\":0.0,\"improvement_surcharge\":1.0,\"total_amount\":18.0,\"congestion_surcharge\":2.5,\"Airport_fee\":0.0,\"cbd_congestion_fee\":0.0}",
+    "{\"VendorID\":1,\"tpep_pickup_datetime\":\"2025-01-01T00:32:40.000\",\"tpep_dropoff_datetime\":\"2025-01-01T00:35:13.000\",\"passenger_count\":1,\"trip_distance\":0.5,\"RatecodeID\":1,\"store_and_fwd_flag\":\"N\",\"PULocationID\":236,\"DOLocationID\":237,\"payment_type\":1,\"fare_amount\":5.1,\"extra\":3.5,\"mta_tax\":0.5,\"tip_amount\":2.02,\"tolls_amount\":0.0,\"improvement_surcharge\":1.0,\"total_amount\":12.12,\"congestion_surcharge\":2.5,\"Airport_fee\":0.0,\"cbd_congestion_fee\":0.0}",
+    "{\"VendorID\":1,\"tpep_pickup_datetime\":\"2025-01-01T00:44:04.000\",\"tpep_dropoff_datetime\":\"2025-01-01T00:46:01.000\",\"passenger_count\":1,\"trip_distance\":0.6,\"RatecodeID\":1,\"store_and_fwd_flag\":\"N\",\"PULocationID\":141,\"DOLocationID\":141,\"payment_type\":1,\"fare_amount\":5.1,\"extra\":3.5,\"mta_tax\":0.5,\"tip_amount\":2.0,\"tolls_amount\":0.0,\"improvement_surcharge\":1.0,\"total_amount\":12.1,\"congestion_surcharge\":2.5,\"Airport_fee\":0.0,\"cbd_congestion_fee\":0.0}",
+    "{\"VendorID\":2,\"tpep_pickup_datetime\":\"2025-01-01T00:14:27.000\",\"tpep_dropoff_datetime\":\"2025-01-01T00:20:01.000\",\"passenger_count\":3,\"trip_distance\":0.52,\"RatecodeID\":1,\"store_and_fwd_flag\":\"N\",\"PULocationID\":244,\"DOLocationID\":244,\"payment_type\":2,\"fare_amount\":7.2,\"extra\":1.0,\"mta_tax\":0.5,\"tip_amount\":0.0,\"tolls_amount\":0.0,\"improvement_surcharge\":1.0,\"total_amount\":9.7,\"congestion_surcharge\":0.0,\"Airport_fee\":0.0,\"cbd_congestion_fee\":0.0}",
+    "{\"VendorID\":2,\"tpep_pickup_datetime\":\"2025-01-01T00:21:34.000\",\"tpep_dropoff_datetime\":\"2025-01-01T00:25:06.000\",\"passenger_count\":3,\"trip_distance\":0.66,\"RatecodeID\":1,\"store_and_fwd_flag\":\"N\",\"PULocationID\":244,\"DOLocationID\":116,\"payment_type\":2,\"fare_amount\":5.8,\"extra\":1.0,\"mta_tax\":0.5,\"tip_amount\":0.0,\"tolls_amount\":0.0,\"improvement_surcharge\":1.0,\"total_amount\":8.3,\"congestion_surcharge\":0.0,\"Airport_fee\":0.0,\"cbd_congestion_fee\":0.0}"
+  ],
+  "issues": {
+    "outside": {
+      "count": 22,
+      "pct": 0.0006330523540051784
+    },
+    "reversed_time": {
+      "count": 124,
+      "pct": 0.0035681132680291873
+    },
+    "same_time": {
+      "count": 1927,
+      "pct": 0.05544963118945358
+    },
+    "zero_miles": {
+      "count": 90893,
+      "pct": 2.6154558005723945
+    },
+    "negative_miles": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "over100": {
+      "count": 162,
+      "pct": 0.0046615673340381315
+    },
+    "zero_pax": {
+      "count": 24656,
+      "pct": 0.7094790381978036
+    },
+    "negative_pax": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "negative_fare": {
+      "count": 144118,
+      "pct": 4.147010870659923
+    },
+    "negative_total": {
+      "count": 63037,
+      "pct": 1.8138964199738377
+    },
+    "duplicate_excess": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "missing": {
+    "VendorID": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "tpep_pickup_datetime": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "tpep_dropoff_datetime": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "passenger_count": {
+      "count": 540149,
+      "pct": 15.54284527107014
+    },
+    "trip_distance": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "RatecodeID": {
+      "count": 540149,
+      "pct": 15.54284527107014
+    },
+    "store_and_fwd_flag": {
+      "count": 540149,
+      "pct": 15.54284527107014
+    },
+    "PULocationID": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "DOLocationID": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "payment_type": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "fare_amount": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "extra": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "mta_tax": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "tip_amount": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "tolls_amount": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "improvement_surcharge": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "total_amount": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "congestion_surcharge": {
+      "count": 540149,
+      "pct": 15.54284527107014
+    },
+    "Airport_fee": {
+      "count": 540149,
+      "pct": 15.54284527107014
+    },
+    "cbd_congestion_fee": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "rows": 3475226,
+  "january": 3475204,
+  "valid": 3382952,
+  "mean_miles": 6.013839265232516,
+  "mean_minutes": 15.129224170684754,
+  "raw_miles": 5.8551261788432925,
+  "max_miles": 276423.57,
+  "min_tpep_pickup_datetime": "2024-12-31 20:47:55",
+  "max_tpep_pickup_datetime": "2025-02-01 00:00:44",
+  "min_tpep_dropoff_datetime": "2024-12-18 07:52:40",
+  "max_tpep_dropoff_datetime": "2025-02-01 23:44:11",
+  "fare_amount_all_count": 3475204,
+  "fare_amount_all_sum": "59362716.98",
+  "fare_amount_all_avg": "17.081793",
+  "fare_amount_all_min": "-900.00",
+  "fare_amount_all_max": "863372.12",
+  "fare_amount_nonnegative_count": 3331086,
+  "fare_amount_nonnegative_sum": "61038943.39",
+  "fare_amount_nonnegative_avg": "18.324037",
+  "fare_amount_nonnegative_min": "0.00",
+  "fare_amount_nonnegative_max": "863372.12",
+  "total_amount_all_count": 3475204,
+  "total_amount_all_sum": "89004415.50",
+  "total_amount_all_avg": "25.611278",
+  "total_amount_all_min": "-901.00",
+  "total_amount_all_max": "863380.37",
+  "total_amount_nonnegative_count": 3412167,
+  "total_amount_nonnegative_sum": "90661905.07",
+  "total_amount_nonnegative_avg": "26.570184",
+  "total_amount_nonnegative_min": "0.00",
+  "total_amount_nonnegative_max": "863380.37",
+  "days": {
+    "2025-01-01": 90188,
+    "2025-01-02": 84832,
+    "2025-01-03": 91250,
+    "2025-01-04": 97804,
+    "2025-01-05": 79624,
+    "2025-01-06": 80126,
+    "2025-01-07": 100643,
+    "2025-01-08": 113897,
+    "2025-01-09": 119285,
+    "2025-01-10": 111494,
+    "2025-01-11": 121966,
+    "2025-01-12": 102510,
+    "2025-01-13": 100492,
+    "2025-01-14": 121735,
+    "2025-01-15": 125359,
+    "2025-01-16": 138711,
+    "2025-01-17": 120994,
+    "2025-01-18": 119812,
+    "2025-01-19": 118232,
+    "2025-01-20": 90094,
+    "2025-01-21": 117592,
+    "2025-01-22": 127259,
+    "2025-01-23": 138136,
+    "2025-01-24": 129546,
+    "2025-01-25": 136816,
+    "2025-01-26": 102228,
+    "2025-01-27": 93060,
+    "2025-01-28": 114002,
+    "2025-01-29": 120672,
+    "2025-01-30": 133266,
+    "2025-01-31": 133579
+  },
+  "hours": {
+    "00": 93416,
+    "01": 64484,
+    "02": 43929,
+    "03": 28492,
+    "04": 20033,
+    "05": 22551,
+    "06": 50026,
+    "07": 102581,
+    "08": 141305,
+    "09": 142877,
+    "10": 148316,
+    "11": 160076,
+    "12": 175432,
+    "13": 186144,
+    "14": 202289,
+    "15": 213694,
+    "16": 217051,
+    "17": 253518,
+    "18": 267951,
+    "19": 221055,
+    "20": 194998,
+    "21": 205975,
+    "22": 182214,
+    "23": 136797
+  },
+  "peak": "2025-01-16 18",
+  "peak_count": 13288,
+  "per_day": 112103.35483870968,
+  "per_hour": 4670.9731182795695,
+  "per_second": 1.297492532855436,
+  "peak_rate": 3.6911111111111112,
+  "PULocationID": {
+    "161": 169977,
+    "237": 163703,
+    "236": 155647,
+    "132": 146135,
+    "230": 125829,
+    "186": 119130,
+    "162": 117930,
+    "142": 110584,
+    "239": 96614,
+    "163": 95905
+  },
+  "DOLocationID": {
+    "236": 161376,
+    "237": 149970,
+    "161": 131258,
+    "230": 108177,
+    "170": 100060,
+    "142": 98981,
+    "239": 97559,
+    "162": 93798,
+    "141": 92673,
+    "68": 89232
+  }
+}

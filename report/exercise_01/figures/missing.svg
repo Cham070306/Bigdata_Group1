@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 710" font-family="Arial,sans-serif" fill="#14324a">
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="24" y="35" font-size="24" font-weight="bold">Ô trống theo cột</text>
+<text x="24" y="64">Cột hoặc mã kiểm tra • % tổng số dòng trong tệp</text>
+<text x="232" y="99" text-anchor="end">VendorID</text>
+<rect x="245" y="84" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="99">0.00000</text>
+<text x="232" y="129" text-anchor="end">tpep_pickup_datetime</text>
+<rect x="245" y="114" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="129">0.00000</text>
+<text x="232" y="159" text-anchor="end">tpep_dropoff_datetime</text>
+<rect x="245" y="144" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="159">0.00000</text>
+<text x="232" y="189" text-anchor="end">passenger_count</text>
+<rect x="245" y="174" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="189">15.54285</text>
+<text x="232" y="219" text-anchor="end">trip_distance</text>
+<rect x="245" y="204" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="219">0.00000</text>
+<text x="232" y="249" text-anchor="end">RatecodeID</text>
+<rect x="245" y="234" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="249">15.54285</text>
+<text x="232" y="279" text-anchor="end">store_and_fwd_flag</text>
+<rect x="245" y="264" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="279">15.54285</text>
+<text x="232" y="309" text-anchor="end">PULocationID</text>
+<rect x="245" y="294" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="309">0.00000</text>
+<text x="232" y="339" text-anchor="end">DOLocationID</text>
+<rect x="245" y="324" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="339">0.00000</text>
+<text x="232" y="369" text-anchor="end">payment_type</text>
+<rect x="245" y="354" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="369">0.00000</text>
+<text x="232" y="399" text-anchor="end">fare_amount</text>
+<rect x="245" y="384" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="399">0.00000</text>
+<text x="232" y="429" text-anchor="end">extra</text>
+<rect x="245" y="414" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="429">0.00000</text>
+<text x="232" y="459" text-anchor="end">mta_tax</text>
+<rect x="245" y="444" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="459">0.00000</text>
+<text x="232" y="489" text-anchor="end">tip_amount</text>
+<rect x="245" y="474" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="489">0.00000</text>
+<text x="232" y="519" text-anchor="end">tolls_amount</text>
+<rect x="245" y="504" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="519">0.00000</text>
+<text x="232" y="549" text-anchor="end">improvement_surcharge</text>
+<rect x="245" y="534" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="549">0.00000</text>
+<text x="232" y="579" text-anchor="end">total_amount</text>
+<rect x="245" y="564" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="579">0.00000</text>
+<text x="232" y="609" text-anchor="end">congestion_surcharge</text>
+<rect x="245" y="594" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="609">15.54285</text>
+<text x="232" y="639" text-anchor="end">Airport_fee</text>
+<rect x="245" y="624" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="639">15.54285</text>
+<text x="232" y="669" text-anchor="end">cbd_congestion_fee</text>
+<rect x="245" y="654" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="669">0.00000</text>
+</svg>

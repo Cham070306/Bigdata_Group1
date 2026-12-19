@@ -16,12 +16,13 @@ CSV gốc được giữ nguyên, gồm cả các dòng sai để kiểm thử b
 ## Kết quả và kiểm thử
 
 Chạy `python -m unittest exercise_02.test_low_battery -v` từ thư mục gốc
-với PySpark 4.0.1, Python 3.12 và JDK 17.
+với PySpark 4.0.1, Python 3.12 và JDK 17. Để chuẩn bị Parquet cho lần chạy
+đầu cuối, dùng `python exercise_02/prepare_data.py`.
 
 | Trường hợp | Kỳ vọng | Thực tế |
 | --- | --- | --- |
 | CSV mẫu 6 dòng, gồm tốc độ -10 và pin 110 | 4 dòng hợp lệ; xe pin thấp là V2 | Đạt |
-| Base Summary trên CSV mẫu | V1: (40, 50, 60, 2); V2: (30, 40, 10, 2) | Đạt |
+| Base Summary trên CSV mẫu (tốc độ trung bình, tốc độ tối đa, pin thấp nhất, `event_count`) | V1: (40, 50, 60, 2); V2: (30, 40, 10, 2) | Đạt |
 | Pin 14.9, 15.0 và 15.1 | Chỉ chọn xe có 14.9 | Đạt |
 | Hai quan sát pin thấp của cùng xe | Mã xe xuất hiện một lần | Đạt |
 | Tốc độ âm, pin âm, mã xe null | Không chọn các bản ghi sai | Đạt |

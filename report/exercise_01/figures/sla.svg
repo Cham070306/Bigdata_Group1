@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" font-family="Arial,sans-serif" fill="#14324a">
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="24" y="35" font-size="24" font-weight="bold">Độ trễ truy vấn và ngưỡng đề xuất</text>
+<text x="24" y="64">Truy vấn / chỉ tiêu • giây</text>
+<text x="232" y="99" text-anchor="end">day / lần đầu</text>
+<rect x="245" y="84" width="15.021302" height="18" fill="#087976"/>
+<text x="270.021302" y="99">0.4418</text>
+<text x="232" y="129" text-anchor="end">day / trung vị sau</text>
+<rect x="245" y="114" width="2.02929" height="18" fill="#087976"/>
+<text x="257.02929" y="129">0.0597</text>
+<text x="232" y="159" text-anchor="end">day / SLA</text>
+<rect x="245" y="144" width="170.0" height="18" fill="#087976"/>
+<text x="425.0" y="159">5.0000</text>
+<text x="232" y="189" text-anchor="end">month / lần đầu</text>
+<rect x="245" y="174" width="32.790212000000004" height="18" fill="#087976"/>
+<text x="287.790212" y="189">0.9644</text>
+<text x="232" y="219" text-anchor="end">month / trung vị sau</text>
+<rect x="245" y="204" width="19.647852" height="18" fill="#087976"/>
+<text x="274.647852" y="219">0.5779</text>
+<text x="232" y="249" text-anchor="end">month / SLA</text>
+<rect x="245" y="234" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="249">15.0000</text>
+</svg>

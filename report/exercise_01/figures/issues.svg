@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="Arial,sans-serif" fill="#14324a">
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="24" y="35" font-size="24" font-weight="bold">Các nhóm cần kiểm tra</text>
+<text x="24" y="64">Cột hoặc mã kiểm tra • % tổng số dòng trong tệp</text>
+<text x="232" y="99" text-anchor="end">outside</text>
+<rect x="245" y="84" width="0.07785287056439862" height="18" fill="#087976"/>
+<text x="255.07785287056439" y="99">0.00063</text>
+<text x="232" y="129" text-anchor="end">reversed_time</text>
+<rect x="245" y="114" width="0.4388070886357013" height="18" fill="#087976"/>
+<text x="255.4388070886357" y="129">0.00357</text>
+<text x="232" y="159" text-anchor="end">same_time</text>
+<rect x="245" y="144" width="6.819203708072552" height="18" fill="#087976"/>
+<text x="261.81920370807256" y="159">0.05545</text>
+<text x="232" y="189" text-anchor="end">zero_miles</text>
+<rect x="245" y="174" width="321.6491347368129" height="18" fill="#087976"/>
+<text x="576.6491347368129" y="189">2.61546</text>
+<text x="232" y="219" text-anchor="end">negative_miles</text>
+<rect x="245" y="204" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="219">0.00000</text>
+<text x="232" y="249" text-anchor="end">over100</text>
+<rect x="245" y="234" width="0.5732802287014807" height="18" fill="#087976"/>
+<text x="255.5732802287015" y="249">0.00466</text>
+<text x="232" y="279" text-anchor="end">zero_pax</text>
+<rect x="245" y="264" width="87.25183530162784" height="18" fill="#087976"/>
+<text x="342.2518353016278" y="279">0.70948</text>
+<text x="232" y="309" text-anchor="end">negative_pax</text>
+<rect x="245" y="294" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="309">0.00000</text>
+<text x="232" y="339" text-anchor="end">negative_fare</text>
+<rect x="245" y="324" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="339">4.14701</text>
+<text x="232" y="369" text-anchor="end">negative_total</text>
+<rect x="245" y="354" width="223.0732455349089" height="18" fill="#087976"/>
+<text x="478.0732455349089" y="369">1.81390</text>
+<text x="232" y="399" text-anchor="end">duplicate_excess</text>
+<rect x="245" y="384" width="0.0" height="18" fill="#087976"/>
+<text x="255.0" y="399">0.00000</text>
+</svg>
