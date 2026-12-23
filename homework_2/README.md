@@ -27,28 +27,6 @@ Homework 2 tập trung vào bốn nội dung của hệ thống phân tán: Quor
 | Exercise 3 — Consistent Hashing | Đo tỷ lệ keys di chuyển khi thêm node | 3 thực nghiệm, 2 CSV, 2 biểu đồ, unit test |
 | Exercise 4 — Raft Reading | Giải thích hai invariant của Raft | Phân tích safety và 1 sơ đồ Leader Failover |
 
-**Yêu cầu nộp bài của giảng viên:** Báo cáo PDF tối đa 4 trang và source code của Exercise 1, Exercise 3. Hoàn thành trước Lecture 04 (Lecture 03, slide 35).
-
-| Tiêu chí | Trọng số |
-| --- | ---: |
-| Correctness — Tính chính xác | 50% |
-| Analysis of trade-offs — Phân tích đánh đổi | 30% |
-| Clarity — Tính rõ ràng | 20% |
-
-CSV, unit test, biểu đồ, sơ đồ thứ hai ở Exercise 2 và file nguồn Draw.io là tiêu chuẩn bổ sung của nhóm. Trưởng nhóm sẽ tổng hợp PDF sau khi nghiệm thu cả bốn bài.
-
-### Phân công nhiệm vụ
-
-| Thành viên | Nhiệm vụ | Branch | Phạm vi chỉnh sửa |
-| --- | --- | --- | --- |
-| Thành viên 1 | Quorum Calculator | `exercise_1` | `homework_2/exercise_1/` |
-| Thành viên 2 | Failure Scenario | `exercise_2` | `homework_2/exercise_2/` |
-| Thành viên 3 | Consistent Hashing | `exercise_3` | `homework_2/exercise_3/` |
-| Thành viên 4 | Raft Reading | `exercise_4` | `homework_2/exercise_4/` |
-| Trưởng nhóm | Review, tích hợp và tổng hợp báo cáo | `main` | Cấu hình chung của `homework_2/` |
-
-Mỗi thành viên tự nghiên cứu, thực hiện, kiểm tra và phân tích bài mình phụ trách. Không chỉnh sửa Homework 1 hoặc công việc của người khác.
-
 ### Cấu trúc thư mục
 
 #### Cấu trúc khởi tạo
@@ -122,30 +100,7 @@ flowchart TD
     class R focus
 ```
 
-#### Trưởng nhóm cập nhật cấu trúc lên main
 
-Thực hiện từ thư mục gốc repository. Kiểm tra working tree trước khi chuyển branch; nếu có thay đổi đang làm dở, xử lý an toàn trước khi tiếp tục.
-
-```bash
-git status
-git fetch origin
-git switch main
-git pull --ff-only origin main
-```
-
-Sau khi cấu trúc và tài liệu đã được khởi tạo, trưởng nhóm kiểm tra rồi tự commit:
-
-```bash
-git status
-git diff
-git add homework_2/
-git diff --cached --stat
-git diff --cached
-git commit -m "chore(hw2): initialize homework structure"
-git push origin main
-```
-
-Chỉ stage các file đã kiểm tra; nếu trong `homework_2/` có thay đổi không thuộc lần khởi tạo, stage từng file cần thiết thay vì toàn bộ thư mục. Codex không tự tạo/chuyển branch, stage, commit, push hoặc merge.
 
 #### Clone repository (thành viên)
 
@@ -158,72 +113,7 @@ cd Bigdata_Group1
 
 Nếu đã làm Homework 1 trên repository này, sử dụng lại thư mục hiện tại.
 
-#### Cập nhật main và đồng bộ branch được giao
 
-Chờ trưởng nhóm push cấu trúc chung lên main trước khi đồng bộ.
-
-```bash
-git status
-git fetch origin
-git switch main
-git pull --ff-only origin main
-```
-
-Ví dụ thành viên phụ trách Exercise 1:
-
-```bash
-git switch exercise_1
-```
-
-Nếu chưa có branch ở local, dùng lệnh sau thay thế lệnh switch trên:
-
-```bash
-git switch --track origin/exercise_1
-```
-
-Cập nhật branch và đồng bộ nội dung từ main:
-
-```bash
-git pull --ff-only origin exercise_1
-git merge origin/main
-git status
-```
-
-Các thành viên khác thay `exercise_1` bằng branch tương ứng. Nếu có conflict hoặc pull không fast-forward được, dừng lại, kiểm tra nội dung và trao đổi với trưởng nhóm; không tự reset, force push hoặc xóa nội dung để xử lý nhanh.
-
-#### Commit và push
-
-Thực hiện từ thư mục gốc repository:
-
-```bash
-git status
-git add homework_2/exercise_1/
-git diff --cached
-git commit -m "feat(hw2-task1): implement quorum calculator"
-git push origin exercise_1
-```
-
-| Commit message (ví dụ) | Mục đích |
-| --- | --- |
-| `feat(hw2-task1): implement calculator` | Thêm chức năng |
-| `test(hw2-task1): add boundary cases` | Bổ sung kiểm thử |
-| `docs(hw2-task2): add retry diagrams` | Cập nhật sơ đồ và tài liệu |
-| `fix(hw2-task3): correct key mapping` | Sửa lỗi |
-| `docs(hw2-task4): explain raft safety` | Cập nhật nội dung phân tích |
-| `refactor(hw2-task3): simplify experiment` | Cải thiện cấu trúc code |
-
-Không sử dụng `git add .` nếu chưa kiểm tra toàn bộ thay đổi. Commit theo nhóm thay đổi có ý nghĩa; không tạo commit giả.
-
-#### Tạo Pull Request
-
-1. Push sản phẩm lên branch được giao.
-2. Truy cập [repository trên GitHub](https://github.com/Cham070306/Bigdata_Group1).
-3. Tạo Pull Request với base là `main`, compare là branch của mình.
-4. Kiểm tra Files changed: chỉ có nội dung thuộc Exercise được giao.
-5. Mô tả ngắn công việc đã thực hiện, lệnh hoặc cách kiểm tra và vấn đề còn tồn tại nếu có.
-6. Chờ trưởng nhóm review, chỉnh sửa nếu được yêu cầu. Thành viên không tự merge PR.
-
-### Thiết lập môi trường
 
 #### Công cụ
 
@@ -281,26 +171,6 @@ Hoặc gọi trực tiếp Python của môi trường ảo (không cần sửa 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
-
-#### Cài đặt trên macOS/Linux
-
-```bash
-cd homework_2
-python3 --version
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-#### Kiểm tra môi trường
-
-```bash
-python -m pip check
-python -m pytest --version
-python -c "import matplotlib; print(matplotlib.__version__)"
-```
-
-Các lệnh Python trong phần hướng dẫn chi tiết được thực hiện từ `homework_2/` với môi trường ảo đã kích hoạt. Đây là giao diện lệnh dự kiến cần triển khai, chưa phải chương trình đã hoàn thành.
 
 ### Quy định chung
 
