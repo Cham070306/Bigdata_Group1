@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" font-family="Arial,sans-serif" fill="#14324a">
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="24" y="35" font-size="24" font-weight="bold">Dung lượng Parquet nếu quy mô tháng giữ nguyên</text>
+<text x="24" y="64">Số tháng • MB (10⁶ byte)</text>
+<text x="232" y="99" text-anchor="end">1 tháng</text>
+<rect x="245" y="84" width="8.5" height="18" fill="#087976"/>
+<text x="263.5" y="99">59.16</text>
+<text x="232" y="129" text-anchor="end">6 tháng</text>
+<rect x="245" y="114" width="51.0" height="18" fill="#087976"/>
+<text x="306.0" y="129">354.95</text>
+<text x="232" y="159" text-anchor="end">12 tháng</text>
+<rect x="245" y="144" width="102.0" height="18" fill="#087976"/>
+<text x="357.0" y="159">709.90</text>
+<text x="232" y="189" text-anchor="end">24 tháng</text>
+<rect x="245" y="174" width="204.0" height="18" fill="#087976"/>
+<text x="459.0" y="189">1419.80</text>
+<text x="232" y="219" text-anchor="end">60 tháng</text>
+<rect x="245" y="204" width="510.0" height="18" fill="#b45309"/>
+<text x="765.0" y="219">3549.49</text>
+</svg>

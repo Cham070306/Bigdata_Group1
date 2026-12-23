@@ -12,22 +12,16 @@ test -f exercise_01/data/yellow_tripdata_2025-01.parquet ||
     https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet
 ```
 
-Sau khi Thành viên 2 hoàn thiện [explore_data.py](explore_data.py), chạy từ thư mục gốc:
+Dùng JDK 17 (đặt JAVA_HOME), Python 3.12. Tại thư mục gốc tạo môi trường bằng `python3.12 -m venv .venv` (Windows dùng `py -3.12 -m venv .venv`). Kích hoạt bằng `source .venv/bin/activate` hoặc `.venv\Scripts\Activate.ps1` trong PowerShell. Có thể dùng liên kết tải ở trên cho Windows.
 
 ```bash
+python -m pip install -r requirements.txt
+python -m compileall -q exercise_01
 python exercise_01/explore_data.py
+python exercise_01/benchmark_workload.py
+python exercise_01/figures.py
 ```
 
-## Checklist
+Spark local cần mở cổng nội bộ. Khi gặp lỗi phân giải hostname, đặt `export SPARK_LOCAL_IP=127.0.0.1` hoặc `$env:SPARK_LOCAL_IP="127.0.0.1"`. Chạy tuần tự lúc máy ít tải. Không cần thư viện vẽ.
 
-- [ ] Khảo sát schema, cột và kiểu dữ liệu. Đo số bản ghi và dung lượng file trên đĩa, kèm đơn vị.
-- [ ] Phân tích **Volume, Velocity, Variety, Veracity, Value** dựa trên dữ liệu quan sát được và kịch bản sử dụng đã nêu.
-- [ ] Mô tả **Access Patterns**, gồm các thao tác truy cập chính và tần suất dự kiến.
-- [ ] Mô tả **Mutability**, gồm cách dữ liệu được bổ sung, cập nhật hoặc xóa trong kịch bản.
-- [ ] Nêu **SLA** của workload, kèm chỉ số, ngưỡng và căn cứ.
-- [ ] Đánh dấu rõ số đo thực tế, số liệu từ nguồn tham khảo và thông số giả định. Nêu cách ước tính nếu ngoại suy từ một tháng.
-- [ ] Kết luận có cần xử lý phân tán hay không, dựa trên quy mô, kiểu truy cập, SLA và giả định đã trình bày.
-
-## Bàn giao và nghiệm thu
-
-Bàn giao `explore_data.py`, nội dung phân tích và minh chứng chạy trong [report/exercise_01/](../report/exercise_01/). Leader chạy lại từ thư mục gốc với đúng dataset, đối chiếu schema, số bản ghi và dung lượng, rồi kiểm tra đủ 5V, Access Patterns, Mutability, SLA và lập luận về xử lý phân tán.
+Mỗi bước lần lượt thay thế output.txt (JSON), benchmark_results.csv (giây) và bảy SVG trong [thư mục kết quả](../report/exercise_01/). Sao lưu trước khi muốn so sánh hai lần chạy. [Báo cáo](../report/exercise_01/workload_assessment.md) ghi lại lần đo bàn giao, cần cập nhật bảng thủ công nếu thay đầu vào hoặc máy. Đối chiếu tổng theo ngày và giờ với january, kiểm tra min/median/max từ run2–run6. Giữ Parquet ngoài Git.

@@ -1,0 +1,174 @@
+<mxfile host="app.diagrams.net" agent="Claude">
+  <diagram id="iot-bigdata-ex3-v2" name="IoT Big Data Architecture v2">
+    <mxGraphModel dx="1231" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#0f2540;fontColor=#ffffff;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;" value="Exercise 3 — Big Data Architecture for IoT&#xa;50.000 events/s  |  Alert latency &lt; 5s  |  Lưu lịch sử 2 năm" vertex="1">
+          <mxGeometry height="70" width="1490" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="swimlane;startSize=45;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1e293b;fontStyle=1;fontSize=13;rounded=1;" value="1. SOURCES&#xa;(Thiết bị &amp; Edge)" vertex="1">
+          <mxGeometry height="600" width="210" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="src_iot" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=11;fontStyle=1;" value="IoT Sensors &amp; Devices&#xa;50.000 events/s&#xa;JSON / Protobuf" vertex="1">
+          <mxGeometry height="90" width="170" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="src_edge" parent="lane1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontColor=#1e3a8a;fontSize=11;" value="Edge Gateways&#xa;Buffer cục bộ, gom gói&#xa;MQTT/TLS" vertex="1">
+          <mxGeometry height="90" width="170" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;startSize=45;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1e293b;fontStyle=1;fontSize=13;rounded=1;" value="2. INGESTION&#xa;(Thu thập &amp; Đệm)" vertex="1">
+          <mxGeometry height="600" width="230" x="280" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ing_kafka" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bae6fd;strokeColor=#0369a1;fontColor=#0c4a6e;fontSize=11;fontStyle=1;" value="Apache Kafka&#xa;Topic: iot-raw-events&#xa;60 partitions | RF 3&#xa;Retention 7 ngày" vertex="1">
+          <mxGeometry height="90" width="190" x="20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ing_mqtt" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#0c4a6e;fontSize=11;fontStyle=1;" value="EMQX / MQTT Broker&#xa;TLS, mTLS, rate limit&#xa;+ Load Balancer" vertex="1">
+          <mxGeometry height="90" width="190" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ing_dlq" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#78350f;fontSize=11;" value="Schema Validation (Schema Registry)&#xa;+ DLQ: bản ghi lỗi schema&#xa;hoặc poison pill được cách ly" vertex="1">
+          <mxGeometry height="80" width="190" x="20" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;startSize=45;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1e293b;fontStyle=1;fontSize=13;rounded=1;" value="3. PROCESSING&#xa;(Stream &amp; Batch)" vertex="1">
+          <mxGeometry height="600" width="240" x="540" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_reg" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#334155;fontSize=10;" value="Device Registry (lookup)&#xa;device_id, location, sensor_type" vertex="1">
+          <mxGeometry height="60" width="200" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_flink" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=11;fontStyle=1;align=left;spacingLeft=10;" value="Apache Flink (Hot Path)&#xa;• Deduplicate (event_id)&#xa;• Event-time + watermark&#xa;• Enrich + Threshold check&#xa;• Window agg 1s / 1m" vertex="1">
+          <mxGeometry height="120" width="200" x="20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_alert" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fecaca;strokeColor=#b91c1c;fontColor=#7f1d1d;fontSize=11;fontStyle=1;" value="Kafka iot-alerts&#xa;Priority high | low latency" vertex="1">
+          <mxGeometry height="60" width="200" x="20" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_spark" parent="lane3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontSize=11;align=left;spacingLeft=10;" value="Apache Spark (Batch Path)&#xa;• Micro-batch compaction&#xa;• JSON → Parquet&#xa;• Rollup 1m / 1h / 1d&#xa;• Backfill &amp; late data" vertex="1">
+          <mxGeometry height="110" width="200" x="20" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" parent="1" style="swimlane;startSize=45;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1e293b;fontStyle=1;fontSize=13;rounded=1;" value="4. STORAGE&#xa;(Hot / Lakehouse / State)" vertex="1">
+          <mxGeometry height="600" width="220" x="810" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="sto_state" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#334155;fontSize=10;" value="Checkpoint / State&#xa;RocksDB + S3 snapshot" vertex="1">
+          <mxGeometry height="60" width="180" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sto_hot" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontSize=11;fontStyle=1;align=left;spacingLeft=10;" value="Hot Storage (30 ngày)&#xa;ClickHouse / TimescaleDB&#xa;• Truy vấn gần real-time&#xa;• Phục vụ dashboard" vertex="1">
+          <mxGeometry height="100" width="180" x="20" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sto_cold" parent="lane4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#14532d;fontSize=11;fontStyle=1;align=left;spacingLeft=10;" value="Historical Lakehouse (2 năm)&#xa;S3 / MinIO + Apache Iceberg&#xa;• Parquet nén ZSTD&#xa;• Partition theo dt / region&#xa;• Lifecycle Warm → Cold" vertex="1">
+          <mxGeometry height="110" width="180" x="20" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="lane5" parent="1" style="swimlane;startSize=45;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1e293b;fontStyle=1;fontSize=13;rounded=1;" value="5. SERVING&#xa;(API &amp; Query)" vertex="1">
+          <mxGeometry height="600" width="220" x="1060" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_alert" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=11;fontStyle=1;" value="Alert Notification Service&#xa;Dedupe, grouping,&#xa;throttling, retry backoff" vertex="1">
+          <mxGeometry height="70" width="180" x="20" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_api" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontSize=11;" value="Query API / Cache&#xa;FastAPI + Redis" vertex="1">
+          <mxGeometry height="70" width="180" x="20" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_trino" parent="lane5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#14532d;fontSize=11;" value="Trino / Spark SQL&#xa;Federated query engine&#xa;(lịch sử 2 năm)" vertex="1">
+          <mxGeometry height="70" width="180" x="20" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="lane6" parent="1" style="swimlane;startSize=45;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1e293b;fontStyle=1;fontSize=13;rounded=1;" value="6. CONSUMPTION&#xa;(Alerts &amp; Analytics)" vertex="1">
+          <mxGeometry height="600" width="220" x="1310" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="con_alert" parent="lane6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fecaca;strokeColor=#b91c1c;fontColor=#7f1d1d;fontSize=11;fontStyle=1;" value="Ops Alerting (&lt; 5s)&#xa;PagerDuty / Slack /&#xa;SMS / Email" vertex="1">
+          <mxGeometry height="70" width="180" x="20" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="con_dash" parent="lane6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=11;" value="Live Dashboard&#xa;Grafana / Web App" vertex="1">
+          <mxGeometry height="70" width="180" x="20" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="con_bi" parent="lane6" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#1e293b;fontSize=11;" value="BI &amp; ML Analytics&#xa;Superset / Power BI /&#xa;Notebook" vertex="1">
+          <mxGeometry height="70" width="180" x="20" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="src_iot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1e40af;strokeWidth=2;" target="src_edge" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="src_edge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284c7;strokeWidth=2;fontSize=10;" target="ing_mqtt" value="MQTT/TLS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="ing_mqtt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0369a1;strokeWidth=2.5;" target="ing_kafka" value="Valid (đã qua schema)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="ing_mqtt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#d97706;dashed=1;strokeWidth=1.5;fontSize=10;" target="ing_dlq" value="Invalid → DLQ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hot1" edge="1" parent="1" source="ing_kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#dc2626;strokeWidth=3;fontColor=#dc2626;fontSize=10;fontStyle=1;entryX=0.002;entryY=0.37;entryDx=0;entryDy=0;entryPerimeter=0;" target="proc_flink" value="Hot path">
+          <mxGeometry relative="1" x="-0.1549" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_hot2" edge="1" parent="1" source="proc_flink" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#dc2626;strokeWidth=3;" target="proc_alert" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hot3" edge="1" parent="1" source="proc_alert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#dc2626;strokeWidth=3;fontColor=#dc2626;fontSize=10;fontStyle=1;" target="srv_alert" value="Alert &lt; 5s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hot4" edge="1" parent="1" source="srv_alert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#dc2626;strokeWidth=3;" target="con_alert" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rec1" edge="1" parent="1" source="proc_flink" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#ea580c;strokeWidth=2;fontSize=10;" target="sto_hot" value="1m agg (ghi)">
+          <mxGeometry relative="1" x="-0.1429" y="-10" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rec2" edge="1" parent="1" source="sto_hot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#ea580c;strokeWidth=2;" target="srv_api" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rec3" edge="1" parent="1" source="srv_api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#ea580c;strokeWidth=2;" target="con_dash" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hist1" edge="1" parent="1" source="ing_kafka" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16a34a;strokeWidth=2.5;fontColor=#15803d;fontSize=10;fontStyle=1;labelAutoRotate=1;" target="proc_spark" value="Batch path (đọc từ offset)">
+          <mxGeometry relative="1" x="-0.4118" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="520" y="320" />
+              <mxPoint x="520" y="470" />
+              <mxPoint x="660" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_hist2" edge="1" parent="1" source="proc_spark" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16a34a;strokeWidth=2.5;fontColor=#15803d;fontSize=10;" target="sto_cold" value="Parquet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hist3" edge="1" parent="1" source="sto_cold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16a34a;strokeWidth=2.5;" target="srv_trino" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hist4" edge="1" parent="1" source="srv_trino" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16a34a;strokeWidth=2.5;" target="con_bi" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_reg" edge="1" parent="1" source="proc_reg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;dashed=1;strokeWidth=1.5;fontSize=10;" target="proc_flink" value="Enrich">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_chk" edge="1" parent="1" source="proc_flink" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748b;strokeWidth=1.5;fontSize=10;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sto_state" value="Checkpoint">
+          <mxGeometry relative="1" x="0.0667" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="800" y="270" />
+              <mxPoint x="800" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="obs_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;fontColor=#0f172a;fontSize=12;align=center;verticalAlign=middle;" value="Cross-cutting: Observability &amp; Security (Prometheus + Grafana + OpenTelemetry)&#xa;Theo dõi: consumer lag, end-to-end p99 latency (&lt; 5s), late event rate, broker disk I/O, alert drop rate   |   Bảo mật: mTLS, RBAC, mã hóa at-rest &amp; in-transit" vertex="1">
+          <mxGeometry height="60" width="1490" x="40" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_hot" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#dc2626;fontStyle=1;fontSize=12;" value="━━ Hot path cảnh báo (&lt; 5s)" vertex="1">
+          <mxGeometry height="25" width="340" x="40" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_rec" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#ea580c;fontStyle=1;fontSize=12;" value="━━ Telemetry near real-time (30 ngày)" vertex="1">
+          <mxGeometry height="25" width="340" x="390" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_hist" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#15803d;fontStyle=1;fontSize=12;" value="━━ Batch &amp; lưu trữ lịch sử (2 năm)" vertex="1">
+          <mxGeometry height="25" width="340" x="740" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_aux" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#64748b;fontStyle=1;fontSize=12;" value="┄┄ Phụ trợ (DLQ, lookup, checkpoint)" vertex="1">
+          <mxGeometry height="25" width="340" x="1090" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="note_assume" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#451a03;fontSize=11;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;" value="GIẢ ĐỊNH ƯỚC LƯỢNG&#xa;• Kích thước event ≈ 500 B (JSON): 50.000 × 500 B ≈ 25 MB/s ≈ 2,16 TB/ngày (thô)&#xa;• Kafka: 60 partition, ~830 ev/s mỗi partition, RF = 3, retention 7 ngày&#xa;• Hot 30 ngày: ~65 TB thô → ~6–13 TB sau nén (ClickHouse)&#xa;• Lakehouse 2 năm: 2,16 TB × 730 ≈ 1,6 PB thô → ~160–320 TB Parquet/ZSTD (nén 5–10×), chưa tính hệ số dự phòng của S3&#xa;• Độ trễ p99 ≈ MQTT→Kafka &lt; 0,5s + Flink &lt; 1s + Alert topic/service/gửi &lt; 3s → tổng &lt; 5s" vertex="1">
+          <mxGeometry height="160" width="735" x="40" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="note_fail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#15803d;fontColor=#14532d;fontSize=11;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;" value="MỞ RỘNG &amp; XỬ LÝ SỰ CỐ&#xa;• Mở rộng ngang: thêm broker/partition Kafka, tăng parallelism Flink, thêm node Trino/ClickHouse; EMQX chạy cluster sau Load Balancer&#xa;• Flink lỗi: khôi phục từ checkpoint (RocksDB + S3 snapshot) và replay Kafka từ offset đã lưu&#xa;• Consumer lag tăng: cảnh báo qua Prometheus, scale partition hoặc parallelism&#xa;• Bản ghi sai schema / poison pill: cách ly sang DLQ, không làm nghẽn pipeline&#xa;• Gửi alert thất bại: retry với backoff, dedupe và grouping ở Alert Notification Service&#xa;• Định tuyến truy vấn: dữ liệu ≤ 30 ngày đi qua Query API → Hot Storage; dữ liệu &gt; 30 ngày đi qua Trino → Lakehouse&#xa;• Kafka hoặc Spark lỗi: dữ liệu còn trong topic 7 ngày, batch có thể backfill từ Kafka hoặc Lakehouse" vertex="1">
+          <mxGeometry height="160" width="735" x="795" y="835" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

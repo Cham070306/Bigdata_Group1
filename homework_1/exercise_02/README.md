@@ -2,42 +2,25 @@
 
 Tái hiện Listing 1.1 theo slide 41–46 của `BigData_Lecture01.pdf` và thực hiện hai chức năng mở rộng được giao ở slide 53. Listing 1.1 đọc Parquet, kiểm tra `vehicle_id` khác null, `speed_kmh` trong 0–250 và `battery_soc` trong 0–100, sau đó tổng hợp tốc độ trung bình, tốc độ tối đa, pin thấp nhất và số bản ghi theo phương tiện.
 
+Base Summary dùng cột `event_count`. Kết quả sắp xếp theo `event_count` giảm dần, rồi theo `vehicle_id` tăng dần khi số bản ghi bằng nhau.
+
 ## Dữ liệu và chuyển đổi
 
 [telemetry.csv](data/telemetry.csv) chứa `vehicle_id`, `event_time`, `speed_kmh` và `battery_soc`. Bản ghi tốc độ âm và pin trên 100% là dữ liệu kiểm thử có chủ đích. Giữ nguyên CSV và mọi bản ghi khi chuyển định dạng. Áp dụng quy tắc kiểm tra của Listing 1.1 ở bước xử lý sau khi đọc Parquet.
 
 Mốc thời gian của mẫu được ghi theo UTC. Đặt `spark.sql.session.timeZone` là `UTC` khi đọc timestamp và khi chạy cả ba chương trình. Hai thành viên dùng chung dữ liệu, quy tắc kiểm tra và cách hiểu ngày UTC.
 
-Cài môi trường theo [README tổng](../README.md). Nếu máy đã có `exercise_02/data/telemetry/`, dùng bản sẵn có và đối chiếu với CSV. Nếu chưa có, chạy từ thư mục gốc:
+Cài môi trường theo [README tổng](../README.md). Từ thư mục gốc của repo, chạy lệnh chuẩn bị dữ liệu.
 
 ```bash
-python - <<'PY'
-from pyspark.sql import SparkSession
-
-spark = (
-    SparkSession.builder.master("local[2]")
-    .appName("PrepareVehicleTelemetry")
-    .config("spark.sql.session.timeZone", "UTC")
-    .getOrCreate()
-)
-try:
-    telemetry = (
-        spark.read.option("header", True)
-        .option("timestampFormat", "yyyy-MM-dd HH:mm:ss")
-        .schema("vehicle_id STRING, event_time TIMESTAMP, speed_kmh DOUBLE, battery_soc DOUBLE")
-        .csv("exercise_02/data/telemetry.csv")
-    )
-    telemetry.write.mode("errorifexists").parquet("exercise_02/data/telemetry")
-finally:
-    spark.stop()
-PY
+python exercise_02/prepare_data.py
 ```
 
-Kiểm tra schema và số dòng của CSV và Parquet. Xác nhận các bản ghi ngoài miền giá trị vẫn có trong Parquet. Chế độ `errorifexists` bảo vệ đầu ra đã có trên máy.
+Script đọc timestamp theo UTC và giữ đủ sáu dòng CSV khi tạo Parquet, kể cả hai dòng ngoài miền giá trị. Nếu Parquet đã có, script đối chiếu schema và toàn bộ bản ghi với CSV. Bản khớp được dùng lại. Bản sai khác hoặc không đọc được được giữ nguyên và lệnh trả mã lỗi. Thư mục Parquet sinh trên máy được Git bỏ qua.
 
 ## Chạy chương trình
 
-Các file Python đang chờ thành viên triển khai. Sau khi hoàn thiện, chạy từ thư mục gốc:
+Sau khi chuẩn bị Parquet thành công, chạy từ thư mục gốc.
 
 ```bash
 python exercise_02/telemetry_base.py
