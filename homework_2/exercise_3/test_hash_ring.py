@@ -9,6 +9,26 @@ from exercise_3.visualization import (
 )
 
 
+def test_listing_default():
+    ring = HashRing()
+    ring.add_node("node-a")
+    assert ring.vn == len(ring.points) == 32
+
+
+@pytest.mark.parametrize("key,before,after", [
+    ("veh-001", "node-b", "node-d"),
+    ("veh-002", "node-c", "node-c"),
+])
+def test_listing_examples(key, before, after):
+    """Reproduce the two examples on Lecture 03, slide 16."""
+    ring = HashRing(virtual_nodes=64)
+    for node in ("node-a", "node-b", "node-c"):
+        ring.add_node(node)
+    assert ring.locate(key) == before
+    ring.add_node("node-d")
+    assert ring.locate(key) == after
+
+
 def test_hash_and_positions():
     ring = HashRing(2)
     assert ring._hash("abc") == ring._hash("abc") == 0xBA7816BF8F01CFEA

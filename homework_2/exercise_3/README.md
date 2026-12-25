@@ -4,7 +4,7 @@
 
 ## Checklist nghiệm thu
 
-- [ ] Đối chiếu phần cài đặt với Listing 2.1 trên slide 16 gốc của Lecture 03. Hiện đã kiểm tra theo mô tả trong README chung.
+- [x] Đối chiếu với Listing 2.1 trên slide 16 của Lecture 03 và kiểm tra cả hai ví dụ trước và sau khi thêm D.
 - [x] Chạy từng cấu hình 1, 8 và 64 virtual nodes với cùng 10.000 mã xe khi tăng từ 3 lên 4 server.
 - [x] Xác định CSV và các cột dữ liệu dùng cho từng biểu đồ trong bảng bên dưới.
 - [x] Bàn giao hai biểu đồ, kết quả kiểm thử và [phân tích dựa trên số liệu](./report.md#phân-tích-kết-quả-và-trade-offs).
@@ -36,6 +36,15 @@ $py = "..\.venv\Scripts\python.exe"
 
 ## Kiểm chứng
 
-[test_hash_ring.py](./test_hash_ring.py) chạy độc lập trong thư mục tạm cho phần xuất CSV. Trên Python 3.12.10, cả 12 trường hợp đều đạt. Hai lần chạy thí nghiệm cho hai cặp CSV giống nhau từng byte.
+Trên Python 3.12.10, cả 15 trường hợp trong [test_hash_ring.py](./test_hash_ring.py) đều đạt. Khi chạy lại trong thư mục tạm, hai CSV và hai PNG đều trùng từng byte với các tệp đã lưu.
 
-Đã đối chiếu với mô tả Listing 2.1 trong [hướng dẫn của nhóm](../README.md#exercise-3--consistent-hashing). Chưa có slide 16 gốc để so sánh trực tiếp. Phần kiểm tra bổ sung từ chối VN không nguyên dương, vòng rỗng khi tra cứu, tên server rỗng hoặc trùng và va chạm vị trí. Nếu có va chạm, chương trình báo lỗi trước khi thay đổi vòng để tránh ghi đè chủ sở hữu.
+Theo Listing 2.1, `HashRing()` mặc định dùng 32 vị trí ảo mỗi server. Thực nghiệm truyền trực tiếp 1, 8 hoặc 64. Với `HashRing(virtual_nodes=64)`, hai mã minh họa trên slide 16 cho kết quả sau.
+
+| Mã trên slide | Trước khi thêm D | Sau khi thêm D |
+| --- | --- | --- |
+| `veh-001` | `node-b` | `node-d` |
+| `veh-002` | `node-c` | `node-c` |
+
+Hai mã ba chữ số chỉ dùng trong kiểm thử. Thực nghiệm dùng mã năm chữ số vì thay đổi số 0 ở đầu sẽ thay đổi chuỗi đầu vào của hàm băm.
+
+Phần kiểm tra bổ sung từ chối số vị trí ảo không nguyên dương, vòng rỗng khi tra cứu, tên server rỗng hoặc trùng và va chạm vị trí. Chương trình kiểm tra toàn bộ vị trí mới trước khi chèn để tránh cập nhật dở dang nếu có va chạm.

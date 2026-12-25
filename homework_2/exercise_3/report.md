@@ -24,7 +24,7 @@ Giữ cố định 10.000 mã từ `veh-00001` đến `veh-10000`. Ghi nhận se
 
 [Bảng tổng hợp](./hashing_results.csv) · [Số mã theo server](./distribution_results.csv) · [Cách chạy và kiểm thử](./README.md)
 
-Cả 12 kiểm thử đều đạt. Mỗi giai đoạn có đủ 10.000 mã. Vị trí cũ không đổi, không phát hiện va chạm và toàn bộ mã đổi chủ đều chuyển tới D. Hai lần chạy cho kết quả CSV giống nhau. Lần chạy lại chỉ kiểm tra tính tái lập.
+Cả 15 kiểm thử đều đạt, bao gồm hai ví dụ ở slide 16. Mỗi giai đoạn có đủ 10.000 mã. Vị trí cũ không đổi, không phát hiện va chạm và toàn bộ mã đổi chủ đều chuyển tới D. Hai lần chạy cho kết quả CSV giống nhau. Lần chạy lại chỉ kiểm tra tính tái lập.
 
 ## Biểu đồ
 
@@ -56,14 +56,24 @@ Tổng mỗi hàng bằng số mã đổi server trong [bảng tổng hợp](./h
 - **8 VN.** B có nhiều mã nhất trước khi mở rộng, nhưng D nhận nhiều mã từ A hơn từ B (1.144 so với 704). Sau khi mở rộng, B vẫn giữ 37,22% số mã. Vị trí các điểm băm quyết định D tiếp quản khoảng nào, nên server đang giữ nhiều mã nhất chưa chắc chuyển đi nhiều nhất.
 - **64 VN.** D nhận nhiều mã nhất từ B, tiếp đến là C. Sau khi mở rộng, D giữ nhiều nhất (2.581 mã) và C giữ ít nhất (2.461 mã). Chênh lệch chỉ còn 120 mã, tương đương 1,20 điểm phần trăm trên tổng số mã.
 
+### Đối chiếu với mô phỏng ở slide 17
+
+Khi tăng từ 3 lên 4 server với 64 VN, nhóm đo được **25,81%** trên 10.000 mã. Slide 17 hiển thị **26%** trên 100.000 khóa. Chênh lệch so với số hiển thị là 0,19 điểm phần trăm. Hai kết quả trùng nhau khi làm tròn đến phần trăm nguyên. Do quy mô mẫu khác nhau và slide chỉ hiển thị số nguyên, không thể suy ra chênh lệch chính xác giữa hai phép đo.
+
 ### Cân bằng tải và chi phí quản lý
 
-So với 8 VN, cấu hình 64 VN giảm tỷ số mất cân bằng sau mở rộng từ 1,49 xuống 1,03, đồng thời chuyển thêm 590 mã. Vòng băm phải lưu 256 điểm thay vì 32. Chương trình cần thêm bộ nhớ cho các điểm và ánh xạ chủ sở hữu, đồng thời phải sắp xếp danh sách dài hơn khi thêm server.
+So với 8 VN, cấu hình 64 VN giảm tỷ số mất cân bằng sau mở rộng từ 1,49 xuống 1,03, đồng thời chuyển thêm 590 mã. Vòng băm phải lưu 256 điểm thay vì 32. Ngoài bộ nhớ cho các điểm và ánh xạ chủ sở hữu, mỗi lần chèn bằng `bisect.insort` có thể phải dịch các phần tử phía sau để giữ danh sách có thứ tự.
 
-Thí nghiệm dùng số mã xe để biểu diễn tải. Hai server giữ số mã tương đương vẫn có thể xử lý lượng yêu cầu khác nhau vì kích thước bản ghi và tần suất truy cập từng mã có thể khác nhau. Chưa có phép đo số byte truyền, độ trễ hay thông lượng.
+### Giới hạn khi một khóa chiếm phần lớn dữ liệu (hot key)
+
+Tỷ số 1,03 chỉ phản ánh số mã xe trên mỗi server. Theo ví dụ ở slide 18, nếu một mã chiếm 30% dung lượng dữ liệu, riêng mã đó đã vượt mức chia đều 25% cho một server. Trong mô hình mỗi mã có một chủ sở hữu, thêm VN có thể chuyển cả mã sang server khác nhưng không chia nhỏ dữ liệu của mã. Nếu nghiệp vụ cho phép, có thể tách mã theo hậu tố (salting) rồi gộp kết quả khi truy vấn.
+
+Đây là tình huống minh họa. Thí nghiệm chưa đo dung lượng theo mã, tần suất truy cập, số byte truyền, độ trễ hay thông lượng.
 
 ## Kết luận và tài liệu tham khảo
 
 Với bộ mã xe và tên server đã đo, **64 VN phù hợp nhất nếu ưu tiên chia đều số mã**, còn 1 VN phù hợp nếu chỉ cần giảm số mã đổi chủ. Mức 25% là mốc tham chiếu khi bốn server chia đều tải. Khi thay đổi tên server hoặc tập mã, các khoảng trên vòng có thể chứa số mã khác nhau, nên tăng VN không đảm bảo tỷ lệ di chuyển hay mức mất cân bằng luôn giảm.
 
-Nguồn yêu cầu và mô tả thuật toán: [Homework 2, Exercise 3 của nhóm](../README.md#exercise-3--consistent-hashing), dẫn chiếu Lecture 03, slide 35 và Listing 2.1 ở slide 16.
+1. *Big Data and Its Applications*, Lecture 03 (`L03_Failures_Time_Replication_Consensus.pdf`). Slide 15–16 trình bày vòng băm và Listing 2.1, slide 17 so sánh tỷ lệ di chuyển, slide 18 giải thích lệch tải do hot key và slide 35 nêu đề bài.
+2. *Introduction to Big Data*, Lecture 01 (`BigData_Lecture01.pdf`), slide 20 và 30–32 về khóa phân vùng và mở rộng theo chiều ngang.
+3. [Homework 2, Exercise 3 của nhóm](../README.md#exercise-3--consistent-hashing). Quy ước mã xe, cấu hình thực nghiệm, chỉ số và sản phẩm bàn giao.
