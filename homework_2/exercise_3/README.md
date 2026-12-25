@@ -1,50 +1,41 @@
 # Exercise 3 · Consistent Hashing
 
-[Homework 2](../README.md) · Nhánh `exercise_3` · Thư mục `homework_2/exercise_3/`
-
-## Yêu cầu đề bài (tóm tắt)
-
-Triển khai Listing 2.1 và chạy thí nghiệm với 10.000 khóa ở ba cấu hình 1, 8 và 64 virtual nodes. Xuất các tệp CSV, vẽ hai biểu đồ, kiểm thử và phân tích.
-
-## Mục tiêu
-
-So sánh các cấu hình bằng các chỉ số được yêu cầu trong Task Specification 03.
-
-## Phạm vi
-
-Đặt phần cài đặt trong `hash_ring.py`, thí nghiệm trong `experiment.py`, biểu đồ trong `visualization.py` và kiểm thử trong `test_hash_ring.py`.
-
-## Yêu cầu kỹ thuật
-
-Dùng Python 3.10+, thư viện chuẩn, Matplotlib và Pytest. Ghi cách tạo tập khóa và các tham số để người khác có thể lặp lại phép so sánh. Ghi nhãn trục và đơn vị phù hợp.
-
-## Sản phẩm cần nộp
-
-Bốn tệp Python đã hoàn thiện, các tệp CSV, hai biểu đồ từ dữ liệu thực chạy và phần phân tích.
+[Hướng dẫn nhóm](../README.md#exercise-3--consistent-hashing) · [Báo cáo và biểu đồ](./report.md)
 
 ## Checklist nghiệm thu
 
-- [ ] Đối chiếu phần cài đặt với Listing 2.1.
-- [ ] Mỗi cấu hình 1, 8 và 64 virtual nodes được chạy với 10.000 khóa.
-- [ ] Xác định được CSV và cột dữ liệu dùng cho từng biểu đồ.
-- [ ] Có đủ hai biểu đồ, kết quả kiểm thử thực tế và phân tích dựa trên số liệu.
+- [ ] Đối chiếu phần cài đặt với Listing 2.1 trên slide 16 gốc của Lecture 03. Hiện đã kiểm tra theo mô tả trong README chung.
+- [x] Chạy từng cấu hình 1, 8 và 64 virtual nodes với cùng 10.000 mã xe khi tăng từ 3 lên 4 server.
+- [x] Xác định CSV và các cột dữ liệu dùng cho từng biểu đồ trong bảng bên dưới.
+- [x] Bàn giao hai biểu đồ, kết quả kiểm thử và [phân tích dựa trên số liệu](./report.md#phân-tích-kết-quả-và-trade-offs).
 
-## Phần thành viên tự hoàn thành
+## Chạy trên Windows
 
-### Cài đặt và kiểm thử
+Dùng Python 3.10 trở lên. Mở PowerShell tại thư mục gốc của repository trên nhánh `exercise_3`. Nếu đã có môi trường `.venv` ở đây, bỏ qua lệnh đầu.
 
-Ghi nguồn Listing 2.1, cách đối chiếu và kết quả kiểm thử.
+```powershell
+python -m venv .venv
+cd homework_2
+$py = "..\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
+& $py -m pytest exercise_3/test_hash_ring.py -v
+& $py -m exercise_3.experiment
+& $py -m exercise_3.visualization
+```
 
-### Thí nghiệm
+## Đọc kết quả theo từng bước
 
-Ghi các tham số, lệnh tái lập và liên kết đến từng CSV.
+1. [hash_ring.py](./hash_ring.py) đặt mỗi server tại VN vị trí. Ví dụ, với VN = 8, server A có các tên từ `node-a#0` đến `node-a#7`. Mỗi mã xe thuộc server ở vị trí đầu tiên có giá trị băm lớn hơn hoặc bằng giá trị băm của mã xe. Nếu vượt điểm cuối, quay về điểm đầu.
+2. [experiment.py](./experiment.py) sinh `veh-00001` đến `veh-10000`. Với mỗi VN trong 1, 8, 64, chương trình tạo vòng mới, thêm A, B, C rồi ghi nhớ chủ sở hữu từng mã. Sau khi thêm D, chương trình tra lại cùng tập mã và đếm các mã đổi server. Chỉ hai bảng tổng hợp được lưu.
+3. [visualization.py](./visualization.py) đọc hai bảng bên dưới. Sau khi thay đổi thí nghiệm, cần chạy lại cả lệnh tạo CSV và lệnh vẽ hình.
 
-### Biểu đồ và phân tích
+| Dữ liệu đầu vào | Cột dùng để vẽ | Kết quả |
+| --- | --- | --- |
+| [Bảng tổng hợp](./hashing_results.csv) | `virtual_nodes`, `movement_rate` | [Tỷ lệ di chuyển](./key_movement.png) |
+| [Phân phối theo server](./distribution_results.csv) | `stage`, `virtual_nodes`, `node`, `key_percentage` | [Phân phối tải](./load_distribution.png) |
 
-Chèn hai biểu đồ và giải thích các khác biệt quan sát được.
+## Kiểm chứng
 
-## Tài liệu bắt buộc
+[test_hash_ring.py](./test_hash_ring.py) chạy độc lập trong thư mục tạm cho phần xuất CSV. Trên Python 3.12.10, cả 12 trường hợp đều đạt. Hai lần chạy thí nghiệm cho hai cặp CSV giống nhau từng byte.
 
-- Đề gốc Homework 2, Exercise 3.
-- Task Specification 03 — Consistent Hashing.
-- Listing 2.1 trong tài liệu học phần được đề bài chỉ định.
+Đã đối chiếu với mô tả Listing 2.1 trong [hướng dẫn của nhóm](../README.md#exercise-3--consistent-hashing). Chưa có slide 16 gốc để so sánh trực tiếp. Phần kiểm tra bổ sung từ chối VN không nguyên dương, vòng rỗng khi tra cứu, tên server rỗng hoặc trùng và va chạm vị trí. Nếu có va chạm, chương trình báo lỗi trước khi thay đổi vòng để tránh ghi đè chủ sở hữu.
