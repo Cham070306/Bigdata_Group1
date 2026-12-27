@@ -1,0 +1,4 @@
+virtual_nodes,total_keys,initial_nodes,final_nodes,moved_keys,unchanged_keys,movement_rate,imbalance_before,imbalance_after
+1,10000,3,4,950,9050,9.5,1.7732999999999999,1.9844
+8,10000,3,4,1991,8009,19.91,1.3277999999999999,1.4888
+64,10000,3,4,2581,7419,25.81,1.0689,1.0324

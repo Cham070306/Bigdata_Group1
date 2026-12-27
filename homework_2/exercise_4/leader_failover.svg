@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="780" viewBox="0 0 1500 780" role="img" aria-labelledby="title desc">
+  <title id="title">Raft leader failover in a three-node cluster</title>
+  <desc id="desc">A monochrome three-stage diagram shows leader A replicating committed entry y to B, A failing, and B becoming leader in term 3 while retaining y.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#000"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #000; }
+    .stage { fill: #fff; stroke: #000; stroke-width: 2; }
+    .node { fill: #fff; stroke: #000; stroke-width: 2; }
+    .failed { stroke-dasharray: 8 5; }
+    .title { font-size: 25px; font-weight: bold; }
+    .stage-title { font-size: 17px; font-weight: bold; }
+    .body { font-size: 15px; }
+    .small { font-size: 13px; }
+    .arrow { fill: none; stroke: #000; stroke-width: 2; marker-end: url(#arrow); }
+    .dashed { stroke-dasharray: 8 5; }
+  </style>
+
+  <text x="40" y="42" class="title">Raft leader failover — 3-node cluster</text>
+
+  <rect x="40" y="80" width="450" height="570" class="stage"/>
+  <text x="65" y="115" class="stage-title">1. BEFORE FAILURE · TERM 2</text>
+  <rect x="540" y="80" width="450" height="570" class="stage"/>
+  <text x="565" y="115" class="stage-title">2. LEADER FAILURE</text>
+  <rect x="1040" y="80" width="450" height="570" class="stage"/>
+  <text x="1065" y="115" class="stage-title">3. AFTER ELECTION · TERM 3</text>
+
+  <rect x="95" y="165" width="340" height="155" class="node"/>
+  <text x="115" y="198" class="body">Node A — LEADER · Term 2</text>
+  <text x="115" y="235" class="body">[1, 1, x]</text>
+  <text x="115" y="262" class="body">[2, 2, y]  COMMITTED</text>
+  <text x="115" y="295" class="small">replicates y to B</text>
+
+  <rect x="95" y="390" width="340" height="135" class="node"/>
+  <text x="115" y="423" class="body">Node B — FOLLOWER · Term 2</text>
+  <text x="115" y="460" class="body">[1, 1, x]</text>
+  <text x="115" y="487" class="body">[2, 2, y]  COMMITTED</text>
+
+  <rect x="95" y="555" width="340" height="75" class="node"/>
+  <text x="115" y="588" class="body">Node C — FOLLOWER · Term 2</text>
+  <text x="115" y="615" class="small">[1, 1, x] · y not received</text>
+
+  <path d="M265 320 L265 390" class="arrow"/>
+  <text x="280" y="360" class="small">AppendEntries: y</text>
+
+  <rect x="595" y="165" width="340" height="135" class="node failed"/>
+  <text x="615" y="198" class="body">Node A — FAILED</text>
+  <text x="615" y="235" class="body">last log: [x, y]</text>
+  <text x="615" y="268" class="small">heartbeat stops</text>
+
+  <rect x="595" y="390" width="340" height="135" class="node"/>
+  <text x="615" y="423" class="body">Node B — CANDIDATE · Term 3</text>
+  <text x="615" y="460" class="body">starts election</text>
+  <text x="615" y="487" class="small">RequestVote to C</text>
+
+  <rect x="595" y="555" width="340" height="75" class="node"/>
+  <text x="615" y="588" class="body">Node C — FOLLOWER · Term 3</text>
+  <text x="615" y="615" class="small">shorter log · votes for B</text>
+
+  <path d="M765 300 L765 390" class="arrow dashed"/>
+  <text x="780" y="350" class="small">no heartbeat</text>
+  <path d="M765 525 L765 555" class="arrow"/>
+  <text x="780" y="548" class="small">RequestVote / grant</text>
+
+  <rect x="1095" y="165" width="340" height="100" class="node failed"/>
+  <text x="1115" y="198" class="body">Node A — FAILED</text>
+  <text x="1115" y="235" class="small">unavailable</text>
+
+  <rect x="1095" y="350" width="340" height="175" class="node"/>
+  <text x="1115" y="383" class="body">Node B — LEADER · Term 3</text>
+  <text x="1115" y="420" class="body">[1, 1, x]</text>
+  <text x="1115" y="447" class="body">[2, 2, y]  COMMITTED</text>
+  <text x="1115" y="485" class="small">votes: B + C = majority</text>
+
+  <rect x="1095" y="555" width="340" height="75" class="node"/>
+  <text x="1115" y="588" class="body">Node C — FOLLOWER · Term 3</text>
+  <text x="1115" y="615" class="small">AppendEntries from B; appends y</text>
+
+  <path d="M1265 525 L1265 555" class="arrow"/>
+  <text x="1280" y="548" class="small">AppendEntries</text>
+
+  <rect x="220" y="685" width="1060" height="55" class="node"/>
+  <text x="750" y="708" text-anchor="middle" class="small">Safety: y was committed on A+B (a majority), so a valid Term 3 leader cannot omit it.</text>
+  <text x="750" y="728" text-anchor="middle" class="small">Leader B later repairs C with AppendEntries.</text>
+</svg>
