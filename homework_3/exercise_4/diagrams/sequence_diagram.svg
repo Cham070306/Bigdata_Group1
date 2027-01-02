@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920">
+<rect x="0" y="0" width="1200" height="920" rx="0" fill="#F5F8FB" stroke="none"/>
+<rect x="0" y="0" width="1200" height="96" rx="0" fill="#143354" stroke="none"/>
+<text x="36" y="44.8" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#FFFFFF">From payment to durable alert</text>
+<text x="36" y="76.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#B9DFEB">PAYMENT FRAUD DETECTION    /    DESIGN STUDY    •    ASSUMPTIONS, NOT MEASUREMENTS</text>
+<text x="1085" y="55" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">02  /  02</text>
+<rect x="28" y="653" width="1144" height="199" rx="10" fill="#FFF1DE" stroke="#F0CAA3"/>
+<rect x="26" y="120" width="172" height="52" rx="10" fill="#185DA9" stroke="none"/>
+<text x="112" y="152.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">Gateway</text>
+<defs><marker id="p10" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#BDD0DE"/></marker></defs><line x1="112" y1="172" x2="112" y2="851" stroke="#BDD0DE" stroke-width="2" stroke-dasharray="6 5" />
+<rect x="270" y="120" width="172" height="52" rx="10" fill="#185DA9" stroke="none"/>
+<text x="356" y="152.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">Kafka</text>
+<defs><marker id="p13" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#BDD0DE"/></marker></defs><line x1="356" y1="172" x2="356" y2="851" stroke="#BDD0DE" stroke-width="2" stroke-dasharray="6 5" />
+<rect x="514" y="120" width="172" height="52" rx="10" fill="#185DA9" stroke="none"/>
+<text x="600" y="152.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">Fraud Streams</text>
+<defs><marker id="p16" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#BDD0DE"/></marker></defs><line x1="600" y1="172" x2="600" y2="851" stroke="#BDD0DE" stroke-width="2" stroke-dasharray="6 5" />
+<rect x="758" y="120" width="172" height="52" rx="10" fill="#076B62" stroke="none"/>
+<text x="844" y="152.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">Delivery</text>
+<defs><marker id="p19" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#BDD0DE"/></marker></defs><line x1="844" y1="172" x2="844" y2="851" stroke="#BDD0DE" stroke-width="2" stroke-dasharray="6 5" />
+<rect x="1002" y="120" width="172" height="52" rx="10" fill="#076B62" stroke="none"/>
+<text x="1088" y="152.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">Review inbox</text>
+<defs><marker id="p22" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#BDD0DE"/></marker></defs><line x1="1088" y1="172" x2="1088" y2="851" stroke="#BDD0DE" stroke-width="2" stroke-dasharray="6 5" />
+<defs><marker id="p23" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#185DA9"/></marker></defs><line x1="112" y1="234" x2="356" y2="234" stroke="#185DA9" stroke-width="2" marker-end="url(#p23)"/>
+<rect x="120" y="203" width="228" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="234" y="219.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#185DA9">1   Publish payment</text>
+<defs><marker id="p26" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#185DA9"/></marker></defs><line x1="356" y1="284" x2="112" y2="284" stroke="#185DA9" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p26)"/>
+<rect x="120" y="253" width="228" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="234" y="269.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#185DA9">2   ACK after ISR write</text>
+<defs><marker id="p29" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#185DA9"/></marker></defs><line x1="356" y1="335" x2="600" y2="335" stroke="#185DA9" stroke-width="2" marker-end="url(#p29)"/>
+<rect x="364" y="304" width="228" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="478" y="320.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#185DA9">3   Read by account</text>
+<rect x="629" y="306" width="526" height="75" rx="10" fill="#E5EFF9" stroke="#BDD0DE"/>
+<text x="892" y="336.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#143354">4   Exclude retries and evaluate the 60 s window</text>
+<text x="892" y="363.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#203B51">Continue below when a fifth distinct payment qualifies.</text>
+<defs><marker id="p35" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#185DA9"/></marker></defs><line x1="600" y1="411" x2="356" y2="411" stroke="#185DA9" stroke-width="2" marker-end="url(#p35)"/>
+<rect x="360.5" y="380" width="235" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="478" y="396.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#185DA9">5   Commit alert, state &amp; offsets</text>
+<defs><marker id="p38" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#076B62"/></marker></defs><line x1="356" y1="465" x2="844" y2="465" stroke="#076B62" stroke-width="2" marker-end="url(#p38)"/>
+<rect x="465" y="434" width="270" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="600" y="450.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#076B62">6   Read committed alert</text>
+<defs><marker id="p41" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#076B62"/></marker></defs><line x1="844" y1="517" x2="1088" y2="517" stroke="#076B62" stroke-width="2" marker-end="url(#p41)"/>
+<rect x="852" y="486" width="228" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="966" y="502.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#076B62">7   Insert unique alert_id</text>
+<defs><marker id="p44" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#076B62"/></marker></defs><line x1="1088" y1="566" x2="844" y2="566" stroke="#076B62" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p44)"/>
+<rect x="852" y="535" width="228" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="966" y="551.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#076B62">8   Durable confirmation</text>
+<defs><marker id="p47" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#076B62"/></marker></defs><line x1="844" y1="620" x2="356" y2="620" stroke="#076B62" stroke-width="2" marker-end="url(#p47)"/>
+<rect x="460" y="589" width="280" height="24" rx="0" fill="#F5F8FB" stroke="none"/>
+<text x="600" y="605.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#076B62">9   Commit delivery offset</text>
+<rect x="30" y="344" width="276" height="95" rx="10" fill="#F5F8FB" stroke="none"/>
+<rect x="32" y="665" width="277" height="110" rx="10" fill="#FFF1DE" stroke="none"/>
+<text x="166" y="374.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#076B62">Timing boundary</text>
+<text x="166" y="402.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">Start at gateway receipt.</text>
+<text x="166" y="426.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">Stop at durable insert.</text>
+<text x="172" y="692.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#994513">REPLAY SCENARIO</text>
+<text x="172" y="726.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#203B51">Crash after step 8</text>
+<text x="172" y="753.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#203B51">before step 9</text>
+<defs><marker id="p58" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#994513"/></marker></defs><line x1="356" y1="705" x2="844" y2="705" stroke="#994513" stroke-width="2" marker-end="url(#p58)"/>
+<rect x="470" y="674" width="260" height="24" rx="0" fill="#FFF1DE" stroke="none"/>
+<text x="600" y="690.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#994513">Replay the same alert_id</text>
+<defs><marker id="p61" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#994513"/></marker></defs><line x1="844" y1="748" x2="1088" y2="748" stroke="#994513" stroke-width="2" marker-end="url(#p61)"/>
+<rect x="852" y="717" width="228" height="24" rx="0" fill="#FFF1DE" stroke="none"/>
+<text x="966" y="733.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#994513">Retry insert</text>
+<defs><marker id="p64" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#994513"/></marker></defs><line x1="1088" y1="789" x2="844" y2="789" stroke="#994513" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p64)"/>
+<rect x="852" y="758" width="228" height="24" rx="0" fill="#FFF1DE" stroke="none"/>
+<text x="966" y="774.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#994513">Already exists</text>
+<defs><marker id="p67" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#994513"/></marker></defs><line x1="844" y1="832" x2="356" y2="832" stroke="#994513" stroke-width="2" marker-end="url(#p67)"/>
+<rect x="457.5" y="801" width="285" height="24" rx="0" fill="#FFF1DE" stroke="none"/>
+<text x="600" y="817.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#994513">Commit after confirmation</text>
+<text x="36" y="894.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#143354">A Kafka ACK confirms ingestion. Only the durable inbox write satisfies the alert delivery target.</text>
+</svg>

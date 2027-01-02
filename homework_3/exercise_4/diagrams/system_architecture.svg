@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860">
+<rect x="0" y="0" width="1200" height="860" rx="0" fill="#F5F8FB" stroke="none"/>
+<rect x="0" y="0" width="1200" height="96" rx="0" fill="#143354" stroke="none"/>
+<text x="36" y="44.8" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#FFFFFF">System architecture</text>
+<text x="36" y="76.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#B9DFEB">PAYMENT FRAUD DETECTION    /    DESIGN STUDY    •    ASSUMPTIONS, NOT MEASUREMENTS</text>
+<text x="1085" y="55" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFFFFF">01  /  02</text>
+<text x="36" y="138.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#185DA9">01    INGEST AND SCORE     /     200,000 payments per second</text>
+<rect x="35" y="165" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="36" y="174" width="5" height="100" rx="0" fill="#185DA9" stroke="none"/>
+<text x="185" y="201" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#185DA9">Payment gateway</text>
+<text x="185" y="235.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">Stable payment_id</text>
+<text x="185" y="261.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">Key = account_id</text>
+<rect x="450" y="165" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="451" y="174" width="5" height="100" rx="0" fill="#185DA9" stroke="none"/>
+<text x="600" y="201" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#185DA9">Kafka  /  payments</text>
+<text x="600" y="235.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">64 partitions   •   RF 3</text>
+<text x="600" y="261.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">acks = all   •   min ISR = 2</text>
+<rect x="865" y="165" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="866" y="174" width="5" height="100" rx="0" fill="#185DA9" stroke="none"/>
+<text x="1015" y="201" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#185DA9">Kafka Streams</text>
+<text x="1015" y="235.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">fraud-v1   •   32 threads</text>
+<text x="1015" y="261.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">5 distinct payments in 60 s</text>
+<defs><marker id="p23" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#185DA9"/></marker></defs><line x1="335" y1="224" x2="450" y2="224" stroke="#185DA9" stroke-width="2" marker-end="url(#p23)"/>
+<defs><marker id="p24" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#185DA9"/></marker></defs><line x1="750" y1="224" x2="865" y2="224" stroke="#185DA9" stroke-width="2" marker-end="url(#p24)"/>
+<text x="392.5" y="205.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#185DA9">publish</text>
+<text x="807.5" y="205.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#185DA9">consume</text>
+<defs><marker id="p27" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#536C80"/></marker></defs><line x1="600" y1="283" x2="600" y2="382" stroke="#536C80" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p27)"/>
+<text x="612" y="336.9" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#536C80">independent read</text>
+<defs><marker id="p29" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#076B62"/></marker></defs><line x1="1015" y1="283" x2="1015" y2="382" stroke="#076B62" stroke-width="2" marker-end="url(#p29)"/>
+<text x="1030" y="336.25" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#076B62">commit</text>
+<rect x="35" y="382" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="36" y="391" width="5" height="100" rx="0" fill="#994513" stroke="none"/>
+<text x="185" y="418" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#994513">Reconciliation</text>
+<text x="185" y="452.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">Review events &gt; 5 min late</text>
+<text x="185" y="478.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">Compare with payment log</text>
+<rect x="450" y="382" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="451" y="391" width="5" height="100" rx="0" fill="#994513" stroke="none"/>
+<text x="600" y="418" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#994513">Audit consumer</text>
+<text x="600" y="452.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">audit-v1   •   replay</text>
+<text x="600" y="478.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">Independent offsets</text>
+<defs><marker id="p41" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#994513"/></marker></defs><line x1="450" y1="441" x2="335" y2="441" stroke="#994513" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p41)"/>
+<text x="392.5" y="425.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#994513">records</text>
+<rect x="865" y="382" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="866" y="391" width="5" height="100" rx="0" fill="#076B62" stroke="none"/>
+<text x="1015" y="418" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#076B62">Kafka  /  alerts</text>
+<text x="1015" y="452.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">8 partitions   •   RF 3</text>
+<text x="1015" y="478.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">Key = alert_id</text>
+<defs><marker id="p48" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#994513"/></marker></defs><line x1="894" y1="283" x2="729" y2="382" stroke="#994513" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p48)"/>
+<text x="849.5" y="372.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#994513">late flag</text>
+<text x="35" y="557.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#076B62">02    DELIVER     /     Target under 2 seconds to a durable inbox</text>
+<rect x="865" y="590" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="866" y="599" width="5" height="100" rx="0" fill="#076B62" stroke="none"/>
+<text x="1015" y="626" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#076B62">Alert delivery</text>
+<text x="1015" y="660.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">delivery-v1   •   8 consumers</text>
+<text x="1015" y="686.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">read_committed</text>
+<defs><marker id="p56" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#076B62"/></marker></defs><line x1="1015" y1="500" x2="1015" y2="590" stroke="#076B62" stroke-width="2" marker-end="url(#p56)"/>
+<rect x="450" y="590" width="300" height="118" rx="10" fill="#FFFFFF" stroke="#BDD0DE"/>
+<rect x="451" y="599" width="5" height="100" rx="0" fill="#076B62" stroke="none"/>
+<text x="600" y="626" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#076B62">Fraud review inbox</text>
+<text x="600" y="660.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#203B51">Unique alert_id</text>
+<text x="600" y="686.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#536C80">Durable write ends timer</text>
+<defs><marker id="p62" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#076B62"/></marker></defs><line x1="865" y1="648" x2="750" y2="648" stroke="#076B62" stroke-width="2" marker-end="url(#p62)"/>
+<text x="807.5" y="629.9" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#076B62">upsert</text>
+<rect x="35" y="590" width="300" height="118" rx="10" fill="#E3F3F0" stroke="none"/>
+<text x="185" y="627.3" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#076B62">End-to-end budget</text>
+<text x="185" y="668.1" font-family="Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#076B62">1,500 ms</text>
+<text x="185" y="693.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#076B62">500 ms to the limit</text>
+<rect x="35" y="739" width="1130" height="95" rx="10" fill="#E6EDF6" stroke="none"/>
+<text x="53" y="771.95" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#143354">RECOVERY     /     Kafka Streams exactly_once_v2</text>
+<text x="53" y="799.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#203B51">Commit input offsets, state changelog and alerts together. Restore state before resuming a task.</text>
+<text x="53" y="823.95" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#203B51">Delivery commits only after the inbox confirms the write or an existing alert ID.</text>
+</svg>
